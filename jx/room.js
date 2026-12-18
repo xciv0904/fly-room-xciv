@@ -3,7 +3,7 @@ window.JXRoom=(()=>{
 
   'use strict';
   const C=JXCore,D=JXData,M=JXMedia,root=$('#tab-jx'),nav=$('#jxNav');
-  const names={home:'首頁',train:'練習',mock:'模擬',results:'成果',library:'資料',apply:'報名進度',video:'自傳與影片',group:'英文團討',picture:'看圖說故事',reading:'中英朗讀',interview:'個人面試',written:'筆試訓練',reach:'摸高確認',news:'星宇與時事',stories:'我的故事',bank:'星宇題庫',plan:'本週安排',memory:'座位記憶',logic:'邏輯推理',reaction:'反應力',english:'英文能力'};
+  const names={home:'首頁',train:'練習',mock:'模擬',results:'成果',library:'更多',apply:'報名進度',video:'自傳與影片',group:'英文團討',picture:'看圖說故事',reading:'中英朗讀',interview:'個人面試',written:'筆試訓練',reach:'摸高確認',news:'星宇與時事',stories:'我的故事',bank:'星宇題庫',plan:'本週安排',memory:'座位記憶',logic:'邏輯推理',reaction:'反應力',english:'英文能力'};
   const tabs=['home','train','mock','results','library'];
   const h=x=>esc(String(x??'')).replaceAll('"','&quot;').replaceAll("'","&#39;");
   const card=(s,cl='')=>`<div class="card ${cl}">${s}</div>`;
@@ -12,6 +12,11 @@ window.JXRoom=(()=>{
   const row=(...items)=>`<div class="jx-row">${items.join('')}</div>`;
   const note=t=>`<p class="sub">${t}</p>`;
   const jump=(v,text=names[v],main=false)=>button('go:'+v,text,main);
+  const shared=(key,label)=>`<button data-go="${key}">${label}</button>`;
+  function shortcuts(title,items,more=false){
+    return card(`<div class="jx-head"><h3>${title}</h3>${more?jump('library','全部功能 →'):''}</div>`+
+      '<div class="room-links">'+items.map(pair=>shared(...pair)).join('')+'</div>','room-shortcuts');
+  }
   const opt=(a,i)=>a.map((v,k)=>`<option value="${k}" ${k===i?'selected':''}>${h(v)}</option>`).join('');
   const details=(t,s,o=false)=>`<details ${o?'open':''}><summary>${h(t)}</summary>${s}</details>`;
   const clock=n=>[Math.floor(n/60),n%60].map(x=>String(x).padStart(2,'0')).join(':');
@@ -23,11 +28,6 @@ window.JXRoom=(()=>{
   function bank(){
     return own.concat(DATA.filter(d=>d.airlines?.includes('星宇')).map(d=>{
       const a=ansFor(d,'星宇');
-      // The archived shared answer names another airline. Keep its original intact.
-      if(d.q_zh.startsWith('星宇航空作為提供精緻服務的公司')&&/國泰|Cathay/.test(a.a_zh+a.a_en)){
-        a.a_zh='櫃檯忙的時候，我會先分辨哪件事不能等。像有旅客站得不舒服，我會先請她坐下，再請同事接手電話。到了機上，我也會先顧安全，和組員確認分工，再回去讓旅客知道處理進度。';
-        a.a_en='When the front desk gets busy, I ask myself what cannot wait. If a guest looks uncomfortable standing, I would offer her a seat and ask a colleague to take the call. On board, I would put safety first, coordinate with the crew and keep the passenger updated.';
-      }
       return {id:'b'+d.id,zh:d.q_zh,en:d.q_en,a:a.a_zh,b:a.a_en,fu:a.fu,src:d.src};
     }));
   }
@@ -74,7 +74,7 @@ window.JXRoom=(()=>{
     if(!Object.hasOwn(names,name))return open('home');
     stopPage();
     if(current()?.[0]!==name&&!(current()?.[0]==='written'&&C.types.includes(name)))pause();
-    document.body.classList.add('jx-on');nav.classList.remove('hidden');$('#nav').classList.add('hidden');
+    document.body.classList.remove('ci-archive');
     view=name;task=name;
     index=/^\d{1,3}$/.test(arg)?Number(arg):0;
     const size={group:D.groups.length,picture:D.photos.length,reading:D.readings.length}[view];
@@ -134,6 +134,10 @@ window.JXRoom=(()=>{
     return `<div class="jx-grid">${arr.map(([k,s,tag],i)=>`<button data-j="go:${k}" class="jx-tile"><span>${tag||String(i+1).padStart(2,'0')}</span><b>${names[k.split('/')[0]]}</b><small>${s}</small><i>↗</i></button>`).join('')}</div>`;
   }
   const tools=()=>tiles([['video','提詞、錄影與比較'],['group','30 題，五種發言角色'],['picture','40 張圖片，限時敘述'],['reading','中英廣播與短詩'],['interview/0','從上次的客訴題開始'],['written','記憶、反應、邏輯、英文']]);
+  function train(){
+    return shortcuts('航空練習室',[['practice','抽題練習'],['p50','精選 50 題'],['daily','每日十分鐘'],['readingLab','英文朗讀中心'],['reading','朗讀練習'],['stage','歷年關卡練習']],true)+
+      '<h3>星宇專項訓練</h3>'+tools();
+  }
   function home(){
     const submitted=state.checks.includes(6),date=state.date||'2027-01-07',days=C.days(date);
     const phase=state.date?(days<0?'面試後回顧':days<=3?'考前最後複習':'面試衝刺'):submitted?'等待面試通知':days<0?'報名期限已過':'履歷與影片準備';
@@ -142,9 +146,11 @@ window.JXRoom=(()=>{
     <div class="jx-deadline"><div><small>${state.date?'面試日期':'報名截止日'}</small><b>${date.replaceAll('-','.')}</b></div><div><small>${days<0?'已過':days?'倒數':'就是今天'}</small><b>${Math.abs(days)} 天</b></div></div>
     <button data-j="go:apply" class="jx-meter"><span>報名進度　${state.checks.length} / 8</span><progress value="${state.checks.length}" max="8"></progress><span>查看清單 →</span></button></div>`;
     const next=state.date?(days<0?'回顧面試時的追問，把卡住的題目加入複習。':days<=1?'確認文件和路線，做一次短自介就休息。':days<=3?'做一輪模擬，回聽最卡的一題，避免再大量加題。':days<=7?'輪流練英文團討、看圖和筆試，每天留時間回聽。':'先練真實追問，再用限時關卡測試。'):submitted?'面試日期待通知。先把上次被連續追問的飯店故事練熟。':days<0?'請以官方最新招募資訊為準。':'先完成中英文各 30 秒影片，再用未登入的視窗確認 YouTube 連結。';
-    return hero+card(`<div class="jx-head"><h3>${rest?'今天休息':'今天要練什麼？'}</h3>${jump('plan','本週安排')}</div><p>${rest?'今天不必補進度，想練時再選下方時長。':next}</p>`+
+    return hero+
+      shortcuts('航空練習室',[['practice','抽題練習'],['bank','完整題庫'],['readingLab','英文朗讀中心'],['mock','模擬面試']],true)+
+      card(`<div class="jx-head"><h3>${rest?'今天休息':'今天要練什麼？'}</h3>${jump('plan','本週安排')}</div><p>${rest?'今天不必補進度，想練時再選下方時長。':next}</p>`+
       (state.plan?'':`<div class="jx-modes">${[10,35,60].map(m=>`<button class="${m===target&&!rest?'jx-primary':''}" data-j="mode:${m}"><b>${m}</b> 分鐘<small>${titles[m]}</small></button>`).join('')}</div>`+row(button('rest',rest?'恢復練習':'今天休息'),jump('results','弱點複習 '+state.weak.length))))+
-      `<h3>專項訓練</h3>`+tools()+row(jump('bank'),jump('news'),jump('mock','全程模擬'));
+      `<h3>星宇專項訓練</h3>`+tools()+row(jump('bank'),jump('news'),jump('mock','全程模擬'));
   }
   function apply(){
     return card(`<h3>2027 年 1 月 7 日截止</h3><p>可能提前或延長。只選一個基地，重複報考客艙職缺視為放棄甄試。兩地都在桃園大園受訓，完訓翌日起至少服務三年。</p>`+
@@ -189,7 +195,8 @@ window.JXRoom=(()=>{
         row(link('https://www.starlux-airlines.com/zh-Global/about-us/media-center/news/2026/'+d,'星宇新聞稿'),jump('interview/n'+i,'中英練習',true))+answer(find('n'+i)))).join('');
   }
   function mock(){
-    return card(`<h3>全程模擬　26 分鐘</h3><p>摸高確認 → 五人團討練習 → 廣播 → 看圖 → 連續追問 → 四項筆試</p>`+
+    return shortcuts('航空練習室',[['mock','模擬面試與錄音紀錄'],['review','歷次面試回顧']])+
+      card(`<h3>星宇全程模擬　26 分鐘</h3><p>摸高確認 → 五人團討練習 → 廣播 → 看圖 → 連續追問 → 四項筆試</p>`+
       note('依上次經驗設計的自練順序和時間。本梯僅確認面試及筆試，確切流程以通知為準。')+
       row(variants(),state.plan?button('resume','接續進行中練習',true):button('mode:exam','開始全程模擬',true)))+
       card('<h3>連續追問</h3>'+D.chains.map(([label,...ids],i)=>`<button class="jx-line" data-j="go:interview/${i}">${label}<span>${ids.length} 題 →</span></button>`).join('')+row(button('random','隨機抽一題'),jump('bank','指定題目')));
@@ -201,15 +208,17 @@ window.JXRoom=(()=>{
   }
   function source(q){return `<small>${types[q.id[0]]}${q.id==='r1'?' · 圖片為重製':q.id[0]==='b'?' · 未確認實問':''}</small>`}
   function library(){
-    return tiles([['bank','實際題、整理題與追問'],['stories','從經歷連到考題'],['news','品牌、航線與時事題'],['apply','本梯職缺與文件']])+
-      card('<h3>練習資料來源</h3>'+note('本人與同組題源自上次面試紀錄。歷年整理題包含跨航空共用題。新聞與個人化模擬題供練習，並非本梯公告考題。')+row(jump('video'),jump('plan'),button('lab','英文朗讀中心')));
+    return card('<h3>星宇備考資料</h3>'+row(jump('bank'),jump('stories'),jump('news'),jump('apply'),jump('video'),jump('plan')))+
+      '<div class="room-menu">'+$('#tab-more .room-menu').innerHTML+'</div>'+
+      card('<h3>練習資料來源</h3>'+note('本人與同組題源自上次面試紀錄。歷年整理題包含跨航空共用題。新聞與個人化模擬題供練習，並非本梯公告考題。'));
   }
   function listQuestions(){
     const items=bank().filter(q=>(!filter||q.id[0]===filter)&&[q.zh,q.en,q.a,q.b].join(' ').toLowerCase().includes(query.trim().toLowerCase()));
     $('#jxList').innerHTML=note(items.length+' 題')+items.map(q=>details(types[q.id[0]]+'　'+q.zh,`<p>${h(q.en)}</p>`+row(jump('interview/'+q.id,'開始作答',true),q.id==='r1'?jump('picture/0','看重製圖'):'')+answer(q)+note(h(q.src||'')))).join('');
   }
   function questions(){
-    return card(`<div class="jx-row"><select aria-label="題目來源" id="jxFilter"><option value="">所有來源</option>${Object.entries(types).map(([k,v])=>`<option value="${k}" ${k===filter?'selected':''}>${v}</option>`).join('')}</select><input type="search" aria-label="搜尋星宇題庫" id="jxSearch" value="${h(query)}" placeholder="搜尋中英文題目或擬答"></div>`+
+    return row(shared('bank','查看全航空完整題庫 →'),shared('practice','抽題練習'))+
+      card(`<div class="jx-row"><select aria-label="題目來源" id="jxFilter"><option value="">所有來源</option>${Object.entries(types).map(([k,v])=>`<option value="${k}" ${k===filter?'selected':''}>${v}</option>`).join('')}</select><input type="search" aria-label="搜尋星宇題庫" id="jxSearch" value="${h(query)}" placeholder="搜尋中英文題目或擬答"></div>`+
       note('本人回顧含 9 項問答與任務，團討原題另外收錄。')+row(jump('group/0','上次團討原題'),jump('picture/0','上次圖片情境'))+'<div id="jxList"></div>');
   }
   const recordRef=()=>view==='interview'?'interview/'+queue[index]:view==='video'?'video/'+videoLang+'/'+version:task;
@@ -339,19 +348,29 @@ window.JXRoom=(()=>{
       if(!b||!Number.isFinite(a))return;
       counts[x.type]??=[0,0];counts[x.type][0]+=a;counts[x.type][1]+=b;
     }});
-    return card(`<h3>近七天練習</h3><p>練習 ${new Set(lastWeek.map(x=>C.day(x.at))).size} 天　累計完成 ${sessions.length} 個區段　待複習 ${state.weak.length} 項</p>`+
+    return shortcuts('航空練習室',[['stats','練習統計與備份'],['weak','我的弱點清單'],['mock','模擬與錄音紀錄'],['sprint','一個月衝刺計畫']])+
+      card(`<h3>星宇近七天練習</h3><p>練習 ${new Set(lastWeek.map(x=>C.day(x.at))).size} 天　累計完成 ${sessions.length} 個區段　待複習 ${state.weak.length} 項</p>`+
       Object.entries(counts).map(([key,[a,b]])=>`<p>${names[key]}　${a}/${b}　${Math.round(a/b*100)}%</p>`).join('')+
       note('口說依自評整理弱點，筆試依答對題數統計。點選下方項目重新練習。')+
       state.weak.map(k=>jump(k,state.history.find(x=>x.ref===k)?.title||k)).join(''))+
       card('<h3>練習紀錄</h3>'+ (state.history.length?state.history.slice(0,100).map(x=>details(C.day(x.at)+'　'+x.title+'　'+x.result,row(jump(x.ref,'回到練習')))).join(''):note('完成錄音、計時、自評或測驗後，這裡會出現你的紀錄。')))+
       '<div id="jxBackup"></div>'+note('備份含既有備考進度及星宇練習資料。自傳、影片稿與錄製檔只留在這台裝置。');
   }
+  function renderNav(top){
+    document.body.classList.add('jx-on');
+    nav.classList.remove('hidden');
+    $('#nav').classList.add('hidden');
+    nav.innerHTML=tabs.map(v=>`<button data-j="go:${v}" ${v===top?'class="on" aria-current="page"':''}>${names[v]}</button>`).join('');
+  }
+  function sharedNav(tab){
+    renderNav(({practice:'train',p50:'train',daily:'train',readingLab:'train',reading:'train',stage:'train',mock:'mock',stats:'results',weak:'results',sprint:'results'})[tab]||'library');
+  }
   function draw(){
     stopPage();
     const top=tabs.includes(view)?view:({bank:'library',stories:'library',news:'library',apply:'home',plan:'home',interview:'mock',reach:'mock'}[view]||'train');
-    nav.innerHTML=tabs.map(v=>`<button data-j="go:${v}" ${v===top?'class="on" aria-current="page"':''}>${names[v]}</button>`).join('');
-    setUXContext(view==='home'?'星宇航空 › 準備室':'星宇航空 › '+names[view],view!=='home');
-    const pages={home,apply,video,group,picture,reading,interview,written,news,library,stories,bank:questions,plan:week,train:tools,results,mock,memory,reaction:quiz,logic:quiz,english:quiz,
+    renderNav(top);
+    setUXContext(view==='home'?'星宇航空 › 準備室':tabs.includes(view)?'航空練習室 › '+names[view]:'星宇航空 › '+names[view],view!=='home');
+    const pages={home,apply,video,group,picture,reading,interview,written,news,library,stories,bank:questions,plan:week,train,results,mock,memory,reaction:quiz,logic:quiz,english:quiz,
       reach:()=>card('<h3>雙手同時觸及 210 公分</h3><p>赤腳站穩，可踮腳，不助跑或跳躍。練習一次後放鬆肩膀。以現場指示為準。</p>'+link('https://careers.jx-starlux.com/cabinCrew','星宇招募說明'))};
     root.innerHTML=`<div class="jx-alert" role="alert">${blocked?'本機資料格式異常，已停止寫入。請先備份。':''}</div>`+
       (view==='home'?'':`<h2>${names[view]}</h2>`)+strip()+pages[view]()+`<div class="jx-notice" role="status"></div>`;
@@ -455,7 +474,6 @@ window.JXRoom=(()=>{
       case 'think':$('#jxThink').innerHTML='<span id="jxCount"></span>';countdown(15,()=>$('#jxThink').textContent='請開始英文敘述');break;
       case 'memorize':memorize();break;
       case 'quiz':play();break;
-      case 'lab':showTab('readingLab');break;
     }
   }
   root.addEventListener('click',click);nav.addEventListener('click',click);
@@ -470,6 +488,6 @@ window.JXRoom=(()=>{
       if(find(queue[index]))draw();else go('bank');
     }
   });
-  return {open,go,leave,reload,active:()=>!!view};
+  return {open,go,leave,reload,sharedNav,route:()=>task,active:()=>!!view};
 
 })();

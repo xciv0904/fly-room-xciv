@@ -28,6 +28,48 @@ const server=http.createServer((req,res)=>{try{const file=path.resolve(root,'.'+
   await page.waitForFunction(()=>window.CIFinalPrep?.registered?.length);
   assert.match(await txt(),/星宇航空準備室/);assert.doesNotMatch(await page.locator('body').innerText(),/華航/);
   await page.screenshot({path:out+'/mobile.png',fullPage:true});
+  const navTo=key=>el('#jxNav [data-j="go:'+key+'"]').click();
+  const shared=key=>el('#tab-jx [data-go="'+key+'"]').click();
+  const routes=['practice','bank','p50','daily','mock','stage','readingLab','reading','tools','review','airlines','safety','stats','weak','sprint'];
+  assert.deepEqual(await el('#jxNav button').allTextContents(),['首頁','練習','模擬','成果','更多']);
+  await el('.room-shortcuts [data-j="go:library"]').click();
+  assert.equal(await el('#tab-jx .room-menu [data-go]').count(),routes.length);
+  await page.screenshot({path:out+'/directory.png',fullPage:true});
+  for(const key of routes){
+    await shared(key);
+    const section=el('#tab-'+key+':visible');await section.waitFor();
+    assert.equal(new URL(page.url()).hash,'#'+key);
+    assert.equal(await el('nav:visible').count(),1);
+    assert.equal(await el('#jxNav [aria-current=page]:visible').count(),1);
+    assert.equal(await section.locator('[data-open-final-study]:visible,[data-go="eva"]:visible,[data-go="ciBroadcast"]:visible').count(),0,key);
+    await layout('shared '+key);
+    if(key==='bank'){
+      await page.waitForFunction(()=>document.querySelector('#bCount')?.textContent===DATA.length+' 題');
+      assert.equal(await el('#bAirline .on').innerText(),'全部');
+      await el('#bAirline [data-a="星宇"]').click();await el('#bankList .card>details>summary').first().click();
+      await el('#bankList .qa:visible').first().waitFor();
+      await el('#bAirline [data-a=""]').click();
+    }
+    if(key==='practice'||key==='p50'||key==='mock'){
+      assert.equal(await section.locator('.chips [data-a].on').first().innerText(),'星宇');
+    }
+    if(key==='review'){
+      assert.match(await el('#reviewList h2').first().innerText(),/星宇/);
+      assert.equal(await el('.ci-real-review .shared-review:visible').count(),3);
+    }
+    if(key==='stats')assert.equal(await el('#tab-stats #backupCard:visible').count(),1);
+    if(key==='tools')for(const k of ['frame','phrase','card','story','pronounce'])await el('#toolNav [data-x="'+k+'"]').click();
+    if(key==='stage')for(const k of ['gd','pic','pa','phy'])await el('#stageNav [data-x="'+k+'"]').click();
+    await el('#contextBack').click();await el('#tab-jx .room-menu:visible').waitFor();
+  }
+  for(const [top,key] of [['train','daily'],['mock','mock'],['results','stats'],['home','bank']]){
+    await navTo(top);await shared(key);await el('#tab-'+key+':visible').waitFor();
+  }
+  await navTo('library');await btn('go:bank');await shared('bank');
+  await page.goBack();await el('#jxFilter').waitFor();
+  await page.goForward();await el('#tab-bank:visible').waitFor();
+  await navTo('home');assert.match(await txt(),/星宇航空準備室/);
+  console.log('PASS: 15 shared routes, submenus, default airlines, archives, browser history and main shortcuts');
   await btn('go:apply');await el('[data-check="6"]').check();await el('#jxBase').selectOption('RMQ');await el('#jxDate').fill('2027-02-07');
   await page.reload();await btn('go:home');assert.match(await txt(),/2027.02.07/);assert.equal((await state()).base,'RMQ');
   for(const w of [390,768,1280]){
@@ -80,6 +122,11 @@ const server=http.createServer((req,res)=>{try{const file=path.resolve(root,'.'+
   await page.goto(origin+'#ci/home');await el('#ciApp .prep-root').waitFor();await el('#nav [data-t=eva]').click();await el('.jx-hero').waitFor();
   const old=await page.evaluate(()=>['ciSprintChecks','practiced','stars'].map(k=>localStorage.getItem('fa_'+k)));
   assert.deepEqual(old,['{"w0i0":true}','{"1":4}','[1]']);
+  await shared('practice');await el('#drawBtn').click();await el('#revealBtn').click();
+  await el('#ansArea .ansbox').first().waitFor();
+  await navTo('mock');await shared('mock');await el('#mDraw').click();await el('#mCard:visible').waitFor();
+  await navTo('results');await shared('stats');await el('#backupCard:visible').waitFor();
+  await navTo('home');await el('.jx-hero').waitFor();
   assert.deepEqual(errors,[]);console.log('PASS: STARLUX modes, picture assets, scores, recording, history, privacy, navigation and layouts');
  }finally{await browser?.close();server.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});

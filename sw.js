@@ -1,4 +1,4 @@
-const CACHE_NAME = "fly-room-static-v31";
+const CACHE_NAME = "fly-room-static-v32";
 
 self.addEventListener("install", () => self.skipWaiting());
 self.addEventListener("activate", event => event.waitUntil((async () => {

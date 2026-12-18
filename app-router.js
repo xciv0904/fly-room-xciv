@@ -29,6 +29,8 @@
     route=route||fallbackRoute;
     const parts=route.split("/"), area=parts[0], view=parts.slice(1).join("/")||"home";
 
+    // Old bookmarked recruitment routes still work, without surfacing them in shared tools.
+    document.body.classList.toggle("ci-archive",area==="ci"||area==="ciBroadcast");
     if(area==="jx" && window.JXRoom){
       window.JXRoom.open(view);
       announce(route);

@@ -14,7 +14,7 @@
 <link rel="stylesheet" href="reading-lab/lab.css?v=20">
 <link rel="stylesheet" href="ci-final-study.css?v=29">
 <link rel="stylesheet" href="prep.css?v=30">
-<link rel="stylesheet" href="jx/room.css?v=31">
+<link rel="stylesheet" href="jx/room.css?v=32">
 </head>
 <body class="route-pending">
 <a class="skip-link" href="#mainContent">跳到主要內容</a>
@@ -60,13 +60,13 @@
       第一次用這頁，或好一陣子沒開？建議這樣走：<br>
       1️⃣ 從星宇準備室確認報名進度，選擇今天的練習。<br>
       2️⃣ 到「練習」選團討、看圖、廣播或筆試，到「模擬」練連續追問。<br>
-      3️⃣ 到「資料」查看星宇題庫、故事與官方新聞。<br>
+      3️⃣ 到「更多」查看星宇資料、全航空題庫與原有工具。<br>
       4️⃣ 換裝置前請到「成果」匯出備份。
     </p>
     <button class="btn" id="onboardOk" style="width:100%">我知道了，開始練習</button>
   </div>
 </div>
-<nav id="jxNav" class="hidden" aria-label="星宇準備室"></nav>
+<nav id="jxNav" class="hidden" aria-label="航空練習室主選單"></nav>
 <nav id="nav" aria-label="主要導覽">
   <button data-t="eva" class="on" aria-current="page">🏠 首頁</button>
   <button data-t="practice">🎯 練習</button>
@@ -109,19 +109,32 @@
 
 <!-- ============ 更多：次要工具與封存資料 ============ -->
 <section id="tab-more" class="hidden">
-  <div class="card">
-    <h2>☰ 更多工具與資料</h2>
-    <p class="section-note">主要練習留在首頁、練習、模擬與成果；查資料或整理答案時再進入這裡。</p>
-  </div>
-  <div class="more-grid">
-    <button class="more-card" data-go="readingLab"><b>🎧 英文朗讀訓練中心</b><span>即席考場、錄音比對、解碼與個人弱點複習。</span></button>
-    <button class="more-card" data-go="tools"><b>🧰 答題與故事工具</b><span>答題骨架、句型、故事庫與發音字庫。</span></button>
-    <button class="more-card" data-go="airlines"><b>📚 公司資料參考</b><span>公司知識題、品牌重點與面試策略。</span></button>
-    <button class="more-card" data-go="review"><b>📋 面試回顧</b><span>實戰題目、當下回答與中英文優化版本。</span></button>
-    <button class="more-card" data-go="reading"><b>🎤 朗讀練習</b><span>自介與通用朗讀素材。</span></button>
-    <button class="more-card" data-go="safety"><b>🛟 安全知識</b><span>安全流程、小測驗與解析。</span></button>
-    <button class="more-card" data-go="bank"><b>🗃️ 完整題庫</b><span>搜尋所有公司題目與擬答。</span></button>
-    <button class="more-card archive-note" data-go="stage"><b>🗂️ 其他公司關卡封存</b><span>團討、看圖說故事等內容不屬於目前華航流程，僅供查閱。</span></button>
+  <h2>更多工具與資料</h2>
+  <div class="room-menu">
+    <h3>題庫與練習</h3>
+    <div class="more-grid">
+      <button class="more-card" data-go="practice"><b>抽題練習</b><span>選航空公司、類別、語言與作答時間</span></button>
+      <button class="more-card" data-go="bank"><b>完整題庫</b><span>搜尋全部航空公司的題目與擬答</span></button>
+      <button class="more-card" data-go="p50"><b>精選 50 題</b><span>切換公司版本，計時練習核心題</span></button>
+      <button class="more-card" data-go="daily"><b>每日十分鐘</b><span>快問快答、安全測驗與記憶挑戰</span></button>
+      <button class="more-card" data-go="mock"><b>模擬面試</b><span>錄音、逐字稿、分析與歷次回放</span></button>
+      <button class="more-card" data-go="stage"><b>歷年關卡練習</b><span>團討、看圖、廣播詞與儀態體格</span></button>
+    </div>
+    <h3>朗讀與面試資料</h3>
+    <div class="more-grid">
+      <button class="more-card" data-go="readingLab"><b>英文朗讀訓練中心</b><span>即席考場、錄音比對、解碼與單字</span></button>
+      <button class="more-card" data-go="reading"><b>朗讀練習</b><span>自我介紹與廣播詞計時</span></button>
+      <button class="more-card" data-go="tools"><b>答題與故事工具</b><span>答題骨架、句型、故事庫與發音字庫</span></button>
+      <button class="more-card" data-go="review"><b>面試回顧</b><span>實際考題、當下回答與雙語擬答</span></button>
+      <button class="more-card" data-go="airlines"><b>公司資料參考</b><span>公司檔案、品牌重點與面試策略</span></button>
+      <button class="more-card" data-go="safety"><b>安全知識</b><span>機上安全流程、測驗與解析</span></button>
+    </div>
+    <h3>進度與複習</h3>
+    <div class="more-grid">
+      <button class="more-card" data-go="stats"><b>練習成果與備份</b><span>練習統計、今日複習與跨裝置備份</span></button>
+      <button class="more-card" data-go="weak"><b>我的弱點清單</b><span>收藏題、弱點加強與座位記憶</span></button>
+      <button class="more-card" data-go="sprint"><b>一個月衝刺計畫</b><span>面試倒數與每週任務</span></button>
+    </div>
   </div>
 </section>
 
@@ -187,9 +200,9 @@
 <!-- ============ 關卡練習 ============ -->
 <section id="tab-stage" class="hidden">
   <div class="card">
-    <h2>🗂️ 其他公司關卡封存</h2>
-    <p class="section-note">以下團討、看圖說故事與其他廣播素材不屬於目前華航招考流程，保留作為其他航空公司的歷史練習資料。華航初試請回到「華航廣播詞」與摸高／台步準備。</p>
-    <div class="quicknav"><button data-go="eva">🌸 回華航首頁</button><button data-go="ciBroadcast">📢 華航廣播</button><button data-go="more">☰ 更多工具</button></div>
+    <h2>🗂️ 歷年關卡練習</h2>
+    <p class="section-note">各航空公司歷年的英文團討、看圖說故事、廣播詞和儀態練習。甄試流程以各梯次通知為準。</p>
+    <div class="quicknav"><button data-go="jx/group">星宇團討</button><button data-go="jx/picture">星宇看圖</button><button data-go="more">☰ 更多工具</button></div>
     <div class="chips" id="stageNav">
       <button class="chip on" data-x="gd">💬 英文團討</button>
       <button class="chip" data-x="pic">🖼️ 看圖說故事</button>
@@ -286,6 +299,7 @@
 
 <!-- ============ 統計與複習 ============ -->
 <section id="tab-stats" class="hidden">
+  <div class="quicknav"><button data-go="weak">我的弱點清單</button><button data-go="mock">模擬與錄音紀錄</button><button data-go="jx/results">星宇練習成果</button></div>
   <div class="card" id="backupCard">
     <h2>💾 備份與跨裝置同步</h2>
     <p class="section-note">紀錄存在各裝置瀏覽器裡。匯出成檔案後，在另一台裝置匯入，就能把弱點清單、連續天數、衝刺勾選、模擬逐字稿帶過去（錄音檔太大不包含）。</p>
@@ -301,11 +315,10 @@
     <div id="evaStatsMini" class="sub">尚未建立長榮練習資料。</div>
     <button class="btn" id="evaStatsOpen" style="margin-top:10px">查看完整長榮準備度</button>
   </div>
-  <div class="card">
-    <h2>🌸 華航能力狀態</h2>
+  <details class="card"><summary>華航歷史練習紀錄</summary>
     <p class="section-note">依實際練習次數與最近練習日顯示，不把練習次數包裝成錄取率。</p>
     <div id="ciStatsSummary"></div>
-  </div>
+  </details>
   <div class="card">
     <h2>🧠 今天該複習的弱點題</h2>
     <p class="section-note">弱點清單的題目會依「遺忘曲線」排程：記得了→間隔加倍（1→2→4→8…天），還不熟→明天再出現。<b>還沒到複習日的題目本來就不會出現在這裡——它沒有消失，只是還沒到時間，一樣躺在弱點清單裡。</b></p>
@@ -322,7 +335,7 @@
   <div class="card">
     <h2>🎙️ 模擬面試</h2>
     <p class="section-note">抽題 → 錄音作答 → 自動轉文字 → 分析建議。選定航空公司後，會優先抽該公司的題目；通用題只在該類別沒有公司題時補進來。</p>
-    <div class="quicknav"><button data-go="practice">🎯 題庫練習</button><button data-go="ciBroadcast">📢 華航廣播</button><button data-open-final-study>📚 複試專題</button><button data-go="review">📋 面試回顧</button></div>
+    <div class="quicknav"><button data-go="practice">🎯 題庫練習</button><button data-go="jx/mock">星宇全程模擬</button><button data-go="readingLab">英文朗讀訓練中心</button><button data-go="review">📋 面試回顧</button></div>
     <div class="tip">🔒 <b>隱私說明：</b>錄音檔與練習紀錄儲存在這台裝置；語音轉文字是否使用瀏覽器服務，依瀏覽器的實作與設定而定。第一次錄音會詢問麥克風權限。</div>
     <div class="chips" id="mAirline"></div>
     <div class="searchrow">
@@ -408,7 +421,9 @@
 
 <!-- ============ 面試回顧 ============ -->
 <section id="tab-review" class="hidden">
-  <div class="card"><h2>複試專題與最新版雙語擬答</h2><p class="section-note">保留原始回顧，可練習延誤溝通、國際航空業時事、個人經驗與追問。</p><button class="btn" data-open-final-study>進入複試專題 →</button></div>
+  <div class="card"><h2>面試回顧</h2><div class="quicknav"><button data-go="jx/bank">星宇實戰題與擬答</button><button data-go="jx/mock">星宇連續追問</button></div></div>
+  <div class="card archive-only"><h2>複試專題與最新版雙語擬答</h2><p class="section-note">保留原始回顧，可練習延誤溝通、國際航空業時事、個人經驗與追問。</p><button class="btn" data-open-final-study>進入複試專題 →</button></div>
+  <div id="reviewList"></div>
   <div class="card" id="ciReviewRwd">
     <h2>📢 華航初試｜已確認朗讀題</h2>
     <p class="sub">本人確認 · 現場題目有中英文 · 整理日期：2026-11-08</p>
@@ -422,7 +437,6 @@
     <p class="sub">官方發布日期：2026-05-04 · <a href="https://www.china-airlines.com/tw/zh/about-china-airlines/media/news/20260504" target="_blank" rel="noopener noreferrer">查看華航官方新聞稿 ↗</a></p>
     <p class="sub">已確認與官網新聞稿同文；機上雜誌的對應期別與頁碼尚未確認。</p>
   </div>
-  <div id="reviewList"></div>
 </section>
 
 <!-- ============ 弱點加強 ============ -->
@@ -958,8 +972,14 @@ function airTags(d){ return airsOf(d).map(a=>`<span class="tag ${TAGC[a]||"gn"}"
 function ansFor(d, air){
   if(!air&&d.ciFinalKey&&airsOf(d).length===1&&airsOf(d)[0]==="華航")air="華航";
   const v = d.variants && air && d.variants[air];
-  return v ? {a_zh: v.a_zh || d.a_zh, a_en: v.a_en || d.a_en, a_ko:v.a_ko||d.a_ko, answerLabel:v.answerLabel, answerAlternatives:v.answerAlternatives, fu:v.fu??d.fu, tip:v.tip||d.tip, air: air, custom: true}
+  const a = v ? {a_zh: v.a_zh || d.a_zh, a_en: v.a_en || d.a_en, a_ko:v.a_ko||d.a_ko, answerLabel:v.answerLabel, answerAlternatives:v.answerAlternatives, fu:v.fu??d.fu, tip:v.tip||d.tip, air: air, custom: true}
            : {a_zh: d.a_zh, a_en: d.a_en, a_ko:d.a_ko, answerLabel:d.answerLabel, answerAlternatives:d.answerAlternatives, fu:d.fu, tip:d.tip, air: null, custom: false};
+  // The archived shared answer names another airline. Keep its original intact.
+  if((air==='星宇'||!air)&&d.q_zh?.startsWith('星宇航空作為提供精緻服務的公司')&&/國泰|Cathay/.test(a.a_zh+a.a_en)){
+    a.a_zh='櫃檯忙的時候，我會先分辨哪件事不能等。像有旅客站得不舒服，我會先請她坐下，再請同事接手電話。到了機上，我也會先顧安全，和組員確認分工，再回去讓旅客知道處理進度。';
+    a.a_en='When the front desk gets busy, I ask myself what cannot wait. If a guest looks uncomfortable standing, I would offer her a seat and ask a colleague to take the call. On board, I would put safety first, coordinate with the crew and keep the passenger updated.';
+  }
+  return a;
 }
 function answerAlternativesBlock(alternatives=[],{zh=true,en=true,ko=true}={}){
   return alternatives.filter(a=>zh&&a.a_zh||en&&a.a_en||ko&&a.a_ko).map(a=>{
@@ -1156,7 +1176,7 @@ document.addEventListener("click", e=>{
 });
 
 /* ================= 分頁與路徑 ================= */
-const TAB_LABELS={readingLab:"🎧 英文朗讀訓練中心",eva:"🌸 華航 › 招考首頁",practice:"🌸 華航 › 題庫練習",mock:"🌸 華航 › 模擬面試",stats:"🌸 華航 › 成果與複習",more:"更多工具與資料",p50:"練習 › 精選 50",daily:"練習 › 每日十分鐘",bank:"更多 › 完整題庫",weak:"成果 › 弱點清單",reading:"更多 › 朗讀練習",safety:"更多 › 安全知識",review:"更多 › 面試回顧",sprint:"更多 › 衝刺計畫",tools:"更多 › 答題與故事工具",stage:"更多 › 其他公司關卡封存",ciBroadcast:"🌸 華航 › 初試 › 廣播詞",airlines:"更多 › 公司資料參考"};
+const TAB_LABELS={readingLab:"🎧 英文朗讀訓練中心",eva:"🌸 華航 › 招考首頁",practice:"練習 › 抽題練習",mock:"模擬 › 航空公司面試",stats:"成果 › 練習統計與備份",more:"更多工具與資料",p50:"練習 › 精選 50",daily:"練習 › 每日十分鐘",bank:"更多 › 完整題庫",weak:"成果 › 弱點清單",reading:"更多 › 朗讀練習",safety:"更多 › 安全知識",review:"更多 › 面試回顧",sprint:"更多 › 衝刺計畫",tools:"更多 › 答題與故事工具",stage:"更多 › 歷年關卡練習",ciBroadcast:"🌸 華航 › 初試 › 廣播詞",airlines:"更多 › 公司資料參考"};
 let activeTab="eva", tabHistory=[];
 function setUXContext(label,canBack=true){
   const path=$("#contextPath"), back=$("#contextBack");
@@ -1165,10 +1185,20 @@ function setUXContext(label,canBack=true){
 }
 window.setUXContext=setUXContext;
 function showTab(t,options={}){
-  if(t!=="jx")window.JXRoom?.leave();
   if(t==="jx"&&!options.preserveSubroute){window.JXRoom?.go("home");return;}
   const target = $("#tab-"+t); if(!target) return;
-  if(t!==activeTab && options.remember!==false) tabHistory.push(activeTab);
+  if(t==="jx" || options.syncRoute===false) tabHistory=[];
+  if(t!==activeTab && options.remember!==false)
+    tabHistory.push(activeTab==="jx" ? "jx/"+window.JXRoom.route() : activeTab);
+  if(t!=="jx"){
+    window.JXRoom?.leave();
+    if(t==="eva" || t==="ciBroadcast"){
+      document.body.classList.remove("jx-on");
+      $("#jxNav").classList.add("hidden");
+      $("#nav").classList.remove("hidden");
+    }
+    else if(!document.body.classList.contains("ci-archive")) window.JXRoom?.sharedNav(t);
+  }
   activeTab=t;
   const navT = {readingLab:"practice",p50:"practice",daily:"practice",weak:"stats",bank:"more",reading:"more",safety:"more",review:"more",sprint:"more",tools:"more",stage:"more",ciBroadcast:"eva",airlines:"more"}[t] || t;
   $$("#nav button").forEach(x=>{const on=x.dataset.t===navT;x.classList.toggle("on",on);if(on)x.setAttribute("aria-current","page");else x.removeAttribute("aria-current")});
@@ -1208,7 +1238,8 @@ $("#nav").addEventListener("click", e=>{
 });
 document.addEventListener("click", e=>{
   const b = e.target.closest("button[data-go]"); if(!b) return;
-  showTab(b.dataset.go);
+  if(b.dataset.go.startsWith("jx/"))window.JXRoom.go(b.dataset.go.slice(3));
+  else showTab(b.dataset.go);
 });
 $("#contextBack").addEventListener("click",()=>{
   if(activeTab==="eva"&&!$("#contextPath").textContent.includes("招考首頁")){
@@ -1218,7 +1249,8 @@ $("#contextBack").addEventListener("click",()=>{
     return;
   }
   const prev=tabHistory.pop()||"jx";
-  showTab(prev,{remember:false});
+  if(prev.startsWith("jx/"))window.JXRoom.go(prev.slice(3));
+  else showTab(prev,{remember:false});
 });
 /* nav 可橫向捲動提示：捲到底就淡出漸層 */
 (function(){
@@ -1245,7 +1277,7 @@ function airChips(el, cb, initial=""){
   });
   if(initial) cb(initial);
 }
-airChips($("#fAirline"), a=>{ selAir=a; fillCats(); updatePool(); },"華航");
+airChips($("#fAirline"), a=>{ selAir=a; fillCats(); updatePool(); },"星宇");
 
 function catsFor(a){
   const set = new Set();
@@ -1352,7 +1384,7 @@ $("#starBtn").addEventListener("click", ()=>{
 
 /* ================= 題庫瀏覽 ================= */
 let bAir = "";
-airChips($("#bAirline"), a=>{ bAir=a; renderBank(); },"華航");
+airChips($("#bAirline"), a=>{ bAir=a; renderBank(); });
 $("#bSearch").addEventListener("input", renderBank);
 function qaCard(d, open){
   const q = [d.q_zh, d.q_en].filter(Boolean).map(esc).join("<br>");
@@ -1492,7 +1524,11 @@ REVIEWS[0].qa.forEach(item=>{
   }
 });
 const ciRealReview=CIFinalPrep.interviewRecords;
-$("#reviewList").innerHTML = `<div class="card ci-real-review"><h2><span class="tag ci">華航</span>${esc(ciRealReview.session.title)}</h2><p>${ciRealReview.session.candidates}位考生（包含本人）、${ciRealReview.session.interviewers}位考官。${esc(ciRealReview.session.format)}</p><p class="sub">本人實際作答2題；同組其他考生題目1題。原始回答、優化擬答與練習建議分開保存。</p><div class="chips">${ciRealReview.records.map(record=>`<button class="btn ghost" data-open-final-study="${record.key}">${record.provenance==="self"?"本人作答":"同組考生"} · ${esc(record.question.original)}</button>`).join("")}</div><button class="btn" data-open-final-study="real-20261114">比較原始／優化回答並練習 →</button><button class="btn ghost" data-open-final-study="how-to">How to 程序表達訓練 →</button><p class="sub">下方較早場次的回顧保留原紀錄，流程依各場次區分。</p></div>` + REVIEWS.map(r=>`
+// Keep past answers readable here without opening the separate recruitment room.
+const archivedAnswers=ciRealReview.records.map(r=>`<details class="shared-review"><summary>${r.provenance==="self"?"本人作答":"同組考生"} · ${esc(r.question.original)}</summary>
+  <div class="body">${r.original?.raw?`<p>當時回答</p><div class="ansbox">${esc(r.original.raw)}</div>`:""}
+  <p>中英文擬答</p><div class="ansbox">${esc(r.reference.zh)}</div><div class="ansbox" lang="en">${esc(r.reference.en)}</div></div></details>`).join("");
+$("#reviewList").innerHTML = [...REVIEWS].sort((a,b)=>Number(b.air==="星宇")-Number(a.air==="星宇")).map(r=>`
  <div class="card">
    <h2><span class="tag ${TAGC[r.air]}">${r.air}</span>面試回顧與優化</h2>
    <p class="sub" style="margin-bottom:4px">✅ ${r.good.length} 個優勢　🔧 ${r.fix.length} 個待改善${r.qa?`　🗣️ ${r.qa.length} 題實戰回顧`:""}</p>
@@ -1514,6 +1550,7 @@ $("#reviewList").innerHTML = `<div class="card ci-real-review"><h2><span class="
        ${x.ciFinalKey?`<button class="btn ghost" data-open-final-study="${x.ciFinalKey}">練這題與延伸追問 →</button>`:""}
      </div></details>`).join(""):""}
  </div>`).join("") + `
+ <div class="card ci-real-review"><h2><span class="tag ci">華航</span>${esc(ciRealReview.session.title)}</h2><p>${ciRealReview.session.candidates}位考生（包含本人）、${ciRealReview.session.interviewers}位考官。${esc(ciRealReview.session.format)}</p><p class="sub">本人實際作答2題；同組其他考生題目1題。原始回答、優化擬答與練習建議分開保存。</p>${archivedAnswers}<div class="chips archive-only">${ciRealReview.records.map(record=>`<button class="btn ghost" data-open-final-study="${record.key}">${record.provenance==="self"?"本人作答":"同組考生"} · ${esc(record.question.original)}</button>`).join("")}</div><button class="btn" data-open-final-study="real-20261114">比較原始／優化回答並練習 →</button><button class="btn ghost" data-open-final-study="how-to">How to 程序表達訓練 →</button><p class="sub">各場次的流程與回答分開保存。</p></div>
  <div class="card">
    <h2>🧳 面試日 Checklist（華航整理，通用）</h2>
    <div class="grid2">
@@ -1582,7 +1619,7 @@ async function mDel(id){ const db = await mdb(); if(!db) return;
   await new Promise(res=>{ const tx=db.transaction("recs","readwrite"); tx.objectStore("recs").delete(id); tx.oncomplete=()=>{db.close();res()}; tx.onerror=()=>{db.close();res()}; }); }
 
 /* --- 設定與抽題 --- */
-airChips($("#mAirline"), a=>{ M.air=a; fillMCats(); },"華航");
+airChips($("#mAirline"), a=>{ M.air=a; fillMCats(); },"星宇");
 function fillMCats(){
   const sel = $("#mCat"); const old = sel.value;
   sel.innerHTML = `<option value="">全部類別</option>` + catsFor(M.air).map(c=>`<option>${c}</option>`).join("");
@@ -2497,7 +2534,7 @@ function renderDash(){
   const ci=store.get("ciProgress",{modules:{},last:{}}),cm=ci.modules||{},cl=ci.last||{};
   const state=n=>n>=3?["已練穩","ready"]:n>0?["練習中","learning"]:["未開始",""];
   const ciRow=(name,key,go)=>{const n=cm[key]||0,s=state(n),date=cl[key]?new Date(cl[key]).toLocaleDateString("zh-TW",{month:"numeric",day:"numeric"}):"尚無紀錄";return `<div class="ci-skill"><div><b>${name}</b><small>${n} 次練習 · ${date}</small></div><span class="ci-state ${s[1]}">${s[0]}</span></div>`};
-  const ciSummary=$("#ciStatsSummary");if(ciSummary)ciSummary.innerHTML=`<div class="ci-skill-list">${ciRow("初試資料、摸高與台步","initial")}${ciRow("廣播原文與逐句修正","broadcast")}${ciRow("複試面談與錄音回答","final")}</div><div class="quicknav"><button data-go="eva">回華航首頁</button><button data-go="ciBroadcast">練廣播詞</button><button data-go="mock">進行模擬</button></div>`;
+  const ciSummary=$("#ciStatsSummary");if(ciSummary)ciSummary.innerHTML=`<div class="ci-skill-list">${ciRow("初試資料、摸高與台步","initial")}${ciRow("廣播原文與逐句修正","broadcast")}${ciRow("複試面談與錄音回答","final")}</div>`;
   const s = store.get("stats", {});
   const t = todayStr();
   const today = s[t] || {};
@@ -2532,7 +2569,7 @@ let P50 = [];
 const P50GRP = ["開場必備","動機與公司","經歷與自我","服務與客訴","團隊合作","安全職責","職涯與作息","語言與特色"];
 let p50Air="", p50Cur=null, p50Queue=null, p50Timer=null;
 $("#p50Total").textContent = DATA.length;
-airChips($("#p50Air"), a=>{ p50Air=a; p50Paint(); },"華航");
+airChips($("#p50Air"), a=>{ p50Air=a; p50Paint(); },"星宇");
 $("#p50Grp").innerHTML = `<option value="">全部分組</option>` +
   P50GRP.map(g=>`<option>${g}（${P50.filter(x=>x.p50===g).length}）</option>`).join("");
 $("#p50Grp").addEventListener("change", p50Paint);
@@ -2817,7 +2854,7 @@ if(location.protocol==="https:" && "serviceWorker" in navigator){
 <script src="jx/data.js?v=31"></script>
 <script src="jx/core.js?v=31"></script>
 <script src="jx/media.js?v=31"></script>
-<script src="jx/room.js?v=31"></script>
-<script src="app-router.js?v=31"></script>
+<script src="jx/room.js?v=32"></script>
+<script src="app-router.js?v=32"></script>
 </body>
 </html>

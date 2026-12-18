@@ -94,3 +94,30 @@ body.jx-on{--accent:#483329;--ink:#322820;--sub:#73665c;--line:#ded6c9;--gold:#d
 }
 body.route-pending :is(#nav,#tab-eva,#contextBar){visibility:hidden}
 #tab-jx h2[tabindex="-1"]:focus{outline:none}
+
+/* Shared tools retain their own controls under the same five navigation tabs. */
+.jx-on :is(.archive-only,[data-open-final-study],#ciRecordBack),.ci-archive .shared-review{display:none!important}
+#tab-jx .room-shortcuts{padding-block:14px}
+#tab-jx .room-shortcuts .jx-head{margin:0 0 10px}
+#tab-jx .room-shortcuts h3{margin:0}
+#tab-jx .room-shortcuts .jx-head button{background:transparent;border:0;color:#77532b;padding:4px}
+.room-links,.room-menu .more-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#tab-jx .room-links button{background:#fbf8f2;padding:10px 5px}
+#tab-jx .room-links button:hover,.room-menu .more-card:hover{border-color:#95744d}
+.room-menu{margin-bottom:20px}
+#tab-jx .room-menu h3,.room-menu h3{font-size:17px;margin:20px 0 10px}
+#tab-jx .room-menu .more-card,.room-menu .more-card{position:relative;padding:14px 26px 14px 14px;min-height:84px;text-align:left;line-height:1.5;border-radius:12px}
+.room-menu .more-card:after{content:"›";position:absolute;right:12px;top:50%;transform:translateY(-50%);color:#8a653d;font:22px Georgia,serif}
+.room-menu .more-card span{font-weight:400;font-size:13px}
+@media(min-width:750px){
+ .room-links:has(:nth-child(4):last-child){grid-template-columns:repeat(4,minmax(0,1fr))}
+ .room-links:has(:nth-child(6):last-child),.room-menu .more-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:460px){
+ #tab-jx .room-menu .more-card,.room-menu .more-card{padding:12px;min-height:92px}
+ .room-menu .more-card:after{display:none}
+ .room-menu .more-card b{font-size:14px}
+}
+@media(max-width:359px){
+ .room-menu .more-grid{grid-template-columns:1fr}
+}
