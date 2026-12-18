@@ -1,11 +1,12 @@
 (function(){
   "use strict";
 
-  const fallbackRoute="ci/home";
+  const fallbackRoute="jx/home";
   const routeFromHash=()=>{try{return decodeURIComponent(location.hash.replace(/^#\/?/,"")).trim()}catch(error){return ""}};
   const routeExists=route=>Boolean(document.getElementById(`tab-${route}`));
 
   function announce(route){
+    document.body.classList.remove("route-pending");
     window.dispatchEvent(new CustomEvent("app:routechange",{detail:{route}}));
   }
 
@@ -23,11 +24,16 @@
   function restore(){
     let route=routeFromHash();
     if(!route){
-      try{ if(typeof store!=="undefined") route=store.get("uxRoute",fallbackRoute); }catch(error){}
+      route=fallbackRoute;
     }
     route=route||fallbackRoute;
     const parts=route.split("/"), area=parts[0], view=parts.slice(1).join("/")||"home";
 
+    if(area==="jx" && window.JXRoom){
+      window.JXRoom.open(view);
+      announce(route);
+      return;
+    }
     if(area==="ci"){
       if(view==="broadcast"){
         window.showTab?.("ciBroadcast",{remember:false,syncRoute:false,preserveSubroute:true});

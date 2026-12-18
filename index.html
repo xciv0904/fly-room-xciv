@@ -14,8 +14,9 @@
 <link rel="stylesheet" href="reading-lab/lab.css?v=20">
 <link rel="stylesheet" href="ci-final-study.css?v=29">
 <link rel="stylesheet" href="prep.css?v=30">
+<link rel="stylesheet" href="jx/room.css?v=31">
 </head>
-<body>
+<body class="route-pending">
 <a class="skip-link" href="#mainContent">跳到主要內容</a>
 <div id="gate" role="dialog" aria-modal="true" aria-labelledby="gateTitle"><div class="gbox">
   <h1 id="gateTitle">✈️ 空服面試練習室</h1>
@@ -43,7 +44,7 @@
 </script>
 <header>
   <h1>✈️ 空服面試練習室</h1>
-  <p>Shelly 專屬 · 近期目標：華航｜同步維持其他航空公司題庫與面試資料 · 題庫 <span id="totalCount"></span> 題</p>
+  <p>Shelly 專屬 · 近期目標：星宇航空 · 全站題庫 <span id="totalCount"></span> 題</p>
 </header>
 <div id="dataBanner" class="hidden warnbox" role="status" aria-live="polite" style="max-width:860px;margin:10px auto 0;border-radius:12px">
   📭 這台裝置目前沒有練習紀錄。如果你曾在別的裝置或瀏覽器練習過，先匯入備份檔就能接續進度；如果這是新的一份，按「知道了」就可以開始。
@@ -57,16 +58,15 @@
     <h2 id="onboardTitle" style="margin-bottom:10px">👋 歡迎回來，Shelly</h2>
     <p style="font-size:13.5px;color:var(--sub);line-height:1.8;margin-bottom:16px">
       第一次用這頁，或好一陣子沒開？建議這樣走：<br>
-      1️⃣ <b>🌸 華航招考首頁</b>——先看「今天最值得做的練習」，直接開始。<br>
-      2️⃣ <b>初試</b>練資料、摸高與廣播詞；<b>複試</b>練英文自介、情境判斷、時事應對與個人特質。<br>
-      3️⃣ 主導覽只留首頁、練習、模擬與成果；完整題庫、故事庫和公司資料都收在「更多」。<br>
-      4️⃣ 換裝置前先到「📈成果」匯出備份，進度才會接起來。
-    
-    
+      1️⃣ 從星宇準備室確認報名進度，選擇今天的練習。<br>
+      2️⃣ 到「練習」選團討、看圖、廣播或筆試，到「模擬」練連續追問。<br>
+      3️⃣ 到「資料」查看星宇題庫、故事與官方新聞。<br>
+      4️⃣ 換裝置前請到「成果」匯出備份。
     </p>
     <button class="btn" id="onboardOk" style="width:100%">我知道了，開始練習</button>
   </div>
 </div>
+<nav id="jxNav" class="hidden" aria-label="星宇準備室"></nav>
 <nav id="nav" aria-label="主要導覽">
   <button data-t="eva" class="on" aria-current="page">🏠 首頁</button>
   <button data-t="practice">🎯 練習</button>
@@ -75,8 +75,9 @@
   <button data-t="more">☰ 更多</button>
   <div class="navfade" id="navFade"></div>
 </nav>
-<div class="contextbar" id="contextBar" aria-live="polite"><strong id="contextPath">🌸 華航 › 招考首頁</strong><button class="context-back" id="contextBack" hidden>← 返回</button></div>
+<div class="contextbar" id="contextBar" aria-live="polite"><strong id="contextPath">星宇航空 › 準備室</strong><button class="context-back" id="contextBack" hidden>← 返回</button></div>
 <main id="mainContent" tabindex="-1">
+<section id="tab-jx" class="hidden" aria-label="星宇準備室"></section>
 
 <!-- ============ 招考衝刺首頁（目前以華航為主） ============ -->
 <section id="tab-eva">
@@ -1043,6 +1044,7 @@ function checkDataBanner(){
 }
 $("#dataBannerBtn").addEventListener("click", ()=>{
   $("#dataBanner").classList.add("hidden");
+  if(window.JXRoom?.active())return window.JXRoom.go("results");
   document.querySelector('#nav button[data-t="stats"]').click();
   setTimeout(()=>{ const c = document.getElementById("backupCard"); if(c) c.scrollIntoView({behavior:"smooth"}); }, 50);
 });
@@ -1163,6 +1165,8 @@ function setUXContext(label,canBack=true){
 }
 window.setUXContext=setUXContext;
 function showTab(t,options={}){
+  if(t!=="jx")window.JXRoom?.leave();
+  if(t==="jx"&&!options.preserveSubroute){window.JXRoom?.go("home");return;}
   const target = $("#tab-"+t); if(!target) return;
   if(t!==activeTab && options.remember!==false) tabHistory.push(activeTab);
   activeTab=t;
@@ -1199,6 +1203,7 @@ function scheduleIdle(fn){
 }
 $("#nav").addEventListener("click", e=>{
   const b = e.target.closest("button[data-t]"); if(!b) return;
+  if(b.dataset.t==="eva" && window.JXRoom){window.JXRoom.go("home");return;}
   showTab(b.dataset.t);
 });
 document.addEventListener("click", e=>{
@@ -1212,7 +1217,7 @@ $("#contextBack").addEventListener("click",()=>{
     if(typeof window.setAppRoute==="function")window.setAppRoute(`${window.currentSprintAir||"ci"}/home`);
     return;
   }
-  const prev=tabHistory.pop()||"eva";
+  const prev=tabHistory.pop()||"jx";
   showTab(prev,{remember:false});
 });
 /* nav 可橫向捲動提示：捲到底就淡出漸層 */
@@ -2695,7 +2700,7 @@ $("#stageNav").addEventListener("click", e=>{
 /* 封存關卡內容在第一次進入分頁時載入。 */
 
 /* ================= 備份匯出／匯入 ================= */
-const BK_KEYS = ["practiced","stars","srs","daily","sprint","examdate","sqScore","stats","evaProgress","ciProgress","ciSprintDates","ciSprintChecks","pronunciationWords","uxLastTab","uxRoute","ciLastRoute","ciFinalStudy","prepV2"];
+const BK_KEYS = ["practiced","stars","srs","daily","sprint","examdate","sqScore","stats","evaProgress","ciProgress","ciSprintDates","ciSprintChecks","pronunciationWords","uxLastTab","uxRoute","ciLastRoute","ciFinalStudy","prepV2","jxPractice"];
 function cleanImportedRecord(r){
   if(!r || typeof r!=="object" || Array.isArray(r)) return null;
   const text=v=>typeof v==="string"?v.slice(0,20000):"";
@@ -2732,10 +2737,12 @@ $("#impFile").addEventListener("change", e=>{
       const hasKnown=BK_KEYS.some(k=>Object.prototype.hasOwnProperty.call(data,k)) || Array.isArray(data.mockRecs);
       if(!hasKnown) throw new Error("unknown backup format");
       // Validate the entire new state before any existing progress is changed.
+      if(data.jxPractice!=null)window.JXCore.validate(data.jxPractice);
       if(data.prepV2!=null){if(!window.PrepCore)throw new Error("validator not ready");data.prepV2=PrepCore.validateState(data.prepV2);}
       if(data.mockRecs!==undefined&&(!Array.isArray(data.mockRecs)||data.mockRecs.length>100))throw new Error("invalid recording list");
       BK_KEYS.forEach(k=>{ if(data[k]!==null && data[k]!==undefined) store.set(k, data[k]); });
       window.PrepApp?.reload();
+      window.JXRoom?.reload();
       stars = store.get("stars", []);
       if(Array.isArray(data.mockRecs)){
         if(data.mockRecs.length>100) throw new Error("too many records");
@@ -2807,6 +2814,10 @@ if(location.protocol==="https:" && "serviceWorker" in navigator){
 <script src="reading-lab/analysis.js"></script>
 <script src="reading-lab/app.js?v=20"></script>
 <script src="app-accessibility.js"></script>
-<script src="app-router.js"></script>
+<script src="jx/data.js?v=31"></script>
+<script src="jx/core.js?v=31"></script>
+<script src="jx/media.js?v=31"></script>
+<script src="jx/room.js?v=31"></script>
+<script src="app-router.js?v=31"></script>
 </body>
 </html>

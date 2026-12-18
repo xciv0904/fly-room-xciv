@@ -1,0 +1,96 @@
+/* Warm, high-contrast palette scoped to the current prep room. */
+body.jx-on{--accent:#483329;--ink:#322820;--sub:#73665c;--line:#ded6c9;--gold:#d7b674;--bg:#f6f4ef;--shadow:0 3px 12px #4c342707}
+.jx-on header,.jx-on #jxNav{background:#30241e;padding-inline:max(16px,calc((100vw - 832px)/2))}
+.jx-on header{border:0;padding-block:18px 12px}
+.jx-on header p{color:#e4d6c8}
+.jx-on #jxNav{gap:6px;border-bottom:1px solid #644c3d}
+.jx-on #jxNav button{font-size:15px;padding:10px 22px;color:#ede3d9}
+.jx-on #jxNav button.on{color:#ffe3ae;border-color:#dbb171;background:#ffffff0b}
+.jx-on #gate{background:linear-gradient(135deg,#261c18,#674c3e)}
+.jx-on #contextBar{max-width:860px}
+.jx-on main{padding-top:4px}
+#tab-jx{font-size:15px;overflow-wrap:anywhere}
+#tab-jx :is(button,a,summary,select,input,textarea){font:inherit;line-height:1.45}
+#tab-jx :is(button,input:not([type=checkbox]),textarea,select){max-width:100%;min-width:0;min-height:44px;color:var(--ink);background:white;border:1px solid #d8cdbf;border-radius:10px;padding:10px 14px}
+#tab-jx button{font-weight:650;cursor:pointer;font-size:14px;transition:border-color .16s,background .16s}
+#tab-jx button:hover{background:#faf5e9;border-color:#af8e60}
+#tab-jx button:disabled{opacity:.5;cursor:default}
+#tab-jx button.jx-primary{background:#463229;border-color:#463229;color:#fff7e7}
+#tab-jx button.jx-primary:hover{background:#614637}
+#tab-jx button[hidden],#tab-jx [hidden]{display:none!important}
+#tab-jx a{color:#785121;text-decoration:underline;text-underline-offset:4px;font-weight:650;padding:7px 0}
+#tab-jx h2{font-size:24px;letter-spacing:.03em}
+#tab-jx h3{font-size:18px;margin:8px 0}
+#tab-jx p{margin:8px 0;line-height:1.8;white-space:pre-line}
+#tab-jx small,#tab-jx .sub{font-size:13px;color:var(--sub)}
+#tab-jx details{padding:0;background:transparent;border:0;border-top:1px solid var(--line);border-radius:0;margin:9px 0}
+#tab-jx summary{font-size:15px;font-weight:650;padding:13px 2px;cursor:pointer;color:var(--accent)}
+#tab-jx summary:before{color:#91622e}
+#tab-jx details details{margin-inline:8px;background:#faf8f3;padding:5px 12px;border:0;border-radius:10px}
+#tab-jx .jx-hero{padding:26px 30px;margin:0 0 16px;isolation:isolate;position:relative;overflow:hidden;background:linear-gradient(110deg,#37281f 10%,#574034 62%,#795842);border-radius:18px;color:#fff9ee}
+.jx-hero:after,.jx-hero:before{content:"";position:absolute;z-index:-1;right:-15%;top:-120px;width:60%;height:280px;transform:rotate(-26deg);border:1px solid #e4bf8554;border-radius:50%;box-shadow:0 10px 0 #e4bf8512,0 21px 0 #e4bf850c}
+.jx-hero:before{right:-23%;top:-72px;transform:rotate(-32deg);width:95%;height:240px}
+#tab-jx .jx-hero h2{font-size:clamp(26px,4vw,34px);margin:4px 0;font-weight:650;letter-spacing:.045em}
+.jx-kicker{font:600 11px/1.6 system-ui;letter-spacing:.18em;color:#ebcf9e}
+.jx-phase{font-size:14px;color:#f7e5cf}
+.jx-deadline{display:flex;margin:18px 0;gap:26px}
+.jx-deadline div+div{border-left:1px solid #d5ad7f66;padding-left:26px}
+#tab-jx .jx-deadline small{display:block;color:#e1cdb8}
+.jx-deadline b{font:500 24px/1.45 Georgia,serif;letter-spacing:.03em}
+#tab-jx button.jx-meter{color:#fff7e7;background:#20191350;display:flex;width:100%;align-items:center;justify-content:space-between;gap:16px;border-color:#ead3ae38}
+.jx-meter progress{border:0;height:6px;border-radius:6px;flex:1;min-width:30px;accent-color:#dfbb83;overflow:hidden}
+.jx-meter progress::-webkit-progress-bar{background:#ffffff32}
+.jx-meter progress::-webkit-progress-value{background:#dfbb83}
+.jx-grid,.jx-modes,.jx-options,.jx-seats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}
+.jx-options,.jx-seats{grid-template-columns:repeat(2,minmax(0,1fr))}
+#tab-jx .jx-options button{font-size:18px;min-height:64px}
+.jx-seats div{background:#f5f0e8;padding:12px;border-radius:10px}
+.jx-seats b{display:block;font-size:21px;color:#72491f}
+#tab-jx button.jx-tile{text-align:left;position:relative;min-height:112px;padding:16px;box-shadow:var(--shadow);border-radius:14px}
+#tab-jx .jx-tile b,#tab-jx .jx-tile small,.jx-modes small{display:block}
+#tab-jx .jx-tile b{margin:8px 0 3px;font-size:17px}
+#tab-jx .jx-tile span,#tab-jx .jx-tile i{color:#876334;font:600 12px/1 system-ui;letter-spacing:.08em}
+#tab-jx .jx-tile i{position:absolute;top:15px;right:16px;font-size:17px}
+.jx-modes b{font:500 26px Georgia,serif}
+#tab-jx .jx-modes .jx-primary small{color:#ecd6b3}
+.jx-head,.jx-row,#tab-jx .jx-line{display:flex;align-items:center;flex-wrap:wrap;gap:9px;margin:8px 0}
+.jx-head,#tab-jx .jx-line{justify-content:space-between}
+#tab-jx .jx-line{width:100%;text-align:left}
+#tab-jx .jx-line span{color:#785121}
+.jx-check{display:flex;align-items:center;padding:9px 0;gap:12px;min-height:46px;border-bottom:1px solid var(--line);cursor:pointer}
+.jx-check input{width:20px;height:20px;accent-color:#654631;flex-shrink:0}
+#tab-jx textarea{display:block;width:100%;resize:vertical;margin:12px 0;line-height:1.8}
+#tab-jx textarea.jx-script{font-size:20px;min-height:180px;background:#f9f6f0}
+#tab-jx .jx-q{font-size:21px;line-height:1.55;font-weight:600;margin:18px 0}
+.jx-peer,.jx-feedback:not(:empty){background:#f6f1e7;padding:14px;border-left:3px solid #b99a6b;margin:12px 0}
+.jx-clock,#jxTime,#jxCount{font-variant-numeric:tabular-nums;font-size:19px;color:#72491f}
+.jx-media{margin:14px 0}
+.jx-media video,.jx-media audio{display:block;width:100%;max-height:45vh;margin:8px auto;border-radius:10px}
+.jx-preview{transform:scaleX(-1);background:#251d19}
+.jx-status{color:var(--sub);font-size:13px}
+.jx-take{padding:10px;background:#f8f6f2;margin-top:12px;border-radius:12px}
+.jx-take button{margin-left:18px}
+#tab-jx .jx-strip{background:#fffaf0;border-left:4px solid #ba8b4b}
+.jx-scene{max-width:440px;aspect-ratio:1;position:relative;overflow:hidden;border-radius:14px;margin:12px auto;background:#eee7dd}
+.jx-scene img{position:absolute;width:400%;max-width:none;height:200%;transform:scale(1.001)}
+.jx-notice,.jx-alert{font-size:14px;color:#68431e;font-weight:650}
+.jx-alert:not(:empty){padding:12px;background:#fff0dd}
+#tab-jx #backupCard .btn{background:#473129;color:white}
+#tab-jx #backupCard input{display:none}
+@media(max-width:650px){
+ .jx-on #jxNav{position:fixed;bottom:0;top:auto;left:0;right:0;padding:0 3px env(safe-area-inset-bottom);gap:0;box-shadow:0 -2px 12px #34201020}
+ .jx-on #jxNav button{flex:1;padding:13px 2px;font-size:14px;border-bottom:0;border-top:3px solid transparent}
+ #tab-jx .jx-hero{padding:20px}
+ .jx-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #tab-jx button.jx-tile{padding:13px}
+ #tab-jx .jx-modes button{padding:10px 2px;font-size:13px}
+ #tab-jx .jx-modes b{font-size:23px}
+ #tab-jx .jx-modes small{font-size:12px}
+ #tab-jx .jx-meter{gap:8px;padding:10px}
+ #tab-jx .card{padding:14px}
+ #tab-jx :is(select,input,textarea){font-size:16px}
+ #tab-jx .jx-q{font-size:19px}
+ .jx-on main{padding-bottom:calc(88px + env(safe-area-inset-bottom))}
+}
+body.route-pending :is(#nav,#tab-eva,#contextBar){visibility:hidden}
+#tab-jx h2[tabindex="-1"]:focus{outline:none}

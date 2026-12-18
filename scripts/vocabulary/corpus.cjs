@@ -30,7 +30,7 @@ function collect(root){
       }
     }});
   }
-  const ignored=new Set(['node_modules','.git','.cache','generated','tests','scripts']);
+  const ignored=new Set(['node_modules','.git','.cache','generated','tests','scripts','output']);
   function scan(dir){for(const name of fs.readdirSync(dir).sort()){
     if(ignored.has(name)||name.startsWith('.'))continue;const full=path.join(dir,name),file=path.relative(root,full).split(path.sep).join('/');if(fs.statSync(full).isDirectory()){scan(full);continue;}
     if(!/\.(js|json|md|html)$/i.test(file))continue;
