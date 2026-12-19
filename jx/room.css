@@ -121,3 +121,16 @@ body.route-pending :is(#nav,#tab-eva,#contextBar){visibility:hidden}
 @media(max-width:359px){
  .room-menu .more-grid{grid-template-columns:1fr}
 }
+
+#tab-jx .jx-daily{background:linear-gradient(145deg,#fff7e6,#fff 70%);border:1px solid #dbc39d;border-top:4px solid #ae8145;padding:clamp(16px,4vw,26px)}
+.jx-flight,.jx-stamps{display:flex;align-items:center;justify-content:space-between;color:#785326}
+.jx-flight{font-weight:700;letter-spacing:.06em}
+.jx-flight span,.jx-stamps{font-size:13px;letter-spacing:0}
+#tab-jx .jx-daily h3{font-size:clamp(21px,4vw,26px);line-height:1.45;margin:16px 0 4px}
+#tab-jx .jx-daily p[lang]{margin-top:0;color:#69594c}
+#tab-jx .jx-daily button{flex:1 1 auto;min-height:46px}
+.jx-stamps{margin-top:18px;padding-top:14px;border-top:1px dashed #d4bd99}
+.jx-stamps span{text-align:center}
+.jx-stamps b{display:block;margin:5px auto 0;border-radius:50%;background:#f6f2ec;width:30px;line-height:30px}
+.jx-stamps span[aria-label$="已練習"] b{background:#345d50;color:white}
+.jx-stamps span:last-child b{outline:2px solid #bf9255;outline-offset:2px}

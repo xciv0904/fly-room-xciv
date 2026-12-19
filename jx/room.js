@@ -32,7 +32,7 @@ window.JXRoom=(()=>{
     }));
   }
   const find=id=>bank().find(q=>q.id===id);
-  let state,blocked,view='',task='',running=false,stamp=0,interval,queue=[],index=0,english=false,role=0,level=1,videoLang=0,version=0,filter='',query='';
+  let state,blocked,view='',task='',running=false,stamp=0,interval,queue=[],index=0,english=false,role=0,level=1,videoLang=0,filter='',query='';
   const backup=$('#backupCard'),anchor=document.createComment('backup');
   backup.before(anchor);
   function reload(){
@@ -52,8 +52,10 @@ window.JXRoom=(()=>{
   }
   function log(title,result,ref=task,type=view){
     state.history.unshift({title,at:Date.now(),type,ref,result});
-    state.history.length=Math.min(state.history.length,3000);save();
+    state.history.length=Math.min(state.history.length,3000);
+    if(!save())return false;
     const el=root.querySelector('.jx-notice');if(el)el.textContent='已記錄　'+result;
+    return true;
   }
   const current=()=>state.plan&&C.modes[state.plan.mode][state.plan.step];
   function stopPage(){
@@ -87,8 +89,7 @@ window.JXRoom=(()=>{
     }
     if(view==='video'){
       if(['0','1'].includes(arg))videoLang=Number(arg);
-      version=v.split('/')[2]==='1'?1:0;
-      task='video/'+videoLang+'/'+version;
+      task='video/'+videoLang;
     }
     if(view==='memory'&&index<C.levels.length&&arg!==undefined)level=index;
     window.showTab('jx',{remember:false,syncRoute:false,preserveSubroute:true});
@@ -138,6 +139,37 @@ window.JXRoom=(()=>{
     return shortcuts('航空練習室',[['practice','抽題練習'],['p50','精選 50 題'],['daily','每日十分鐘'],['readingLab','英文朗讀中心'],['reading','朗讀練習'],['stage','歷年關卡練習']],true)+
       '<h3>星宇專項訓練</h3>'+tools();
   }
+  function dailyQuestion(){
+    const today=C.day(), recent=new Set(), active=new Set();
+    let done;
+    for(const entry of state.history){
+      const age=C.days(today,C.day(entry.at));
+      if(age<0||age>6||entry.type==='session'||entry.result==='略過')continue;
+      active.add(age);
+      recent.add(entry.ref);
+      if(!age&&entry.type==='daily')done=entry;
+    }
+    const pool=own.filter(q=>q.id.startsWith('x')||q.id.startsWith('n'));
+    const fresh=pool.filter(q=>!recent.has('interview/'+q.id));
+    const choices=fresh.length?fresh:pool;
+    const day=C.days(today,'2020-01-01');
+    const weak=choices.filter(q=>state.weak.includes('interview/'+q.id));
+    const pick=weak.length&&day%2===0?weak:choices;
+    const q=pick[day%pick.length];
+    const stamps=Array.from({length:7},(_,i)=>{
+      const age=6-i,date=new Date(Date.parse(today)-age*86400000);
+      const label=age?'週'+'日一二三四五六'[date.getUTCDay()]:'今天';
+      return `<span aria-label="${label}${active.has(age)?'已練習':'無紀錄'}">${label}<b>${active.has(age)?'✓':date.getUTCDate()}</b></span>`;
+    }).join('');
+    const body=done?
+      `<h3>今天這一題，完成了！</h3><p>${h(done.title)}</p>`+
+      note(done.result==='需複習'?'已放進弱點複習。今天可以收工了。':'今天可以收工了。明天換一題，試著用英文說。')+
+      row(jump(done.ref,'再錄一次'),jump('results','看練習紀錄')):
+      `<h3>${h(q.zh)}</h3><p lang="en">${h(q.en)}</p>`+
+      note('選一種語言，開口說 30 秒。先說你的做法，再補一個理由。')+
+      answer(q)+row(button('dailyWeak:'+q.id,'有卡住，留著複習'),button('dailyOK:'+q.id,'我說完了 ✓',true));
+    return card(`<div class="jx-flight">今日一題 <span>近 7 天練了 ${active.size} 天</span></div>${body}<div class="jx-stamps">${stamps}</div>`,'jx-daily');
+  }
   function home(){
     const submitted=state.checks.includes(6),date=state.date||'2027-01-07',days=C.days(date);
     const phase=state.date?(days<0?'面試後回顧':days<=3?'考前最後複習':'面試衝刺'):submitted?'等待面試通知':days<0?'報名期限已過':'履歷與影片準備';
@@ -146,7 +178,7 @@ window.JXRoom=(()=>{
     <div class="jx-deadline"><div><small>${state.date?'面試日期':'報名截止日'}</small><b>${date.replaceAll('-','.')}</b></div><div><small>${days<0?'已過':days?'倒數':'就是今天'}</small><b>${Math.abs(days)} 天</b></div></div>
     <button data-j="go:apply" class="jx-meter"><span>報名進度　${state.checks.length} / 8</span><progress value="${state.checks.length}" max="8"></progress><span>查看清單 →</span></button></div>`;
     const next=state.date?(days<0?'回顧面試時的追問，把卡住的題目加入複習。':days<=1?'確認文件和路線，做一次短自介就休息。':days<=3?'做一輪模擬，回聽最卡的一題，避免再大量加題。':days<=7?'輪流練英文團討、看圖和筆試，每天留時間回聽。':'先練真實追問，再用限時關卡測試。'):submitted?'面試日期待通知。先把上次被連續追問的飯店故事練熟。':days<0?'請以官方最新招募資訊為準。':'先完成中英文各 30 秒影片，再用未登入的視窗確認 YouTube 連結。';
-    return hero+
+    return (rest||state.plan?hero:dailyQuestion()+hero)+
       shortcuts('航空練習室',[['practice','抽題練習'],['bank','完整題庫'],['readingLab','英文朗讀中心'],['mock','模擬面試']],true)+
       card(`<div class="jx-head"><h3>${rest?'今天休息':'今天要練什麼？'}</h3>${jump('plan','本週安排')}</div><p>${rest?'今天不必補進度，想練時再選下方時長。':next}</p>`+
       (state.plan?'':`<div class="jx-modes">${[10,35,60].map(m=>`<button class="${m===target&&!rest?'jx-primary':''}" data-j="mode:${m}"><b>${m}</b> 分鐘<small>${titles[m]}</small></button>`).join('')}</div>`+row(button('rest',rest?'恢復練習':'今天休息'),jump('results','弱點複習 '+state.weak.length))))+
@@ -172,16 +204,17 @@ window.JXRoom=(()=>{
 
   const variants=()=>`<label>作答語言 <select id="jxLang">${[['mix','中英隨機'],['zh','中文'],['en','English']].map(([k,v])=>`<option value="${k}" ${state.lang===k?'selected':''}>${v}</option>`).join('')}</select></label>`;
   function draft(){return store.get('jxPrivate',{})}
-  const scriptKey=()=>`script${videoLang}-${version}`;
+  const scriptKey=()=>videoLang?'introEn':'introZh';
   function video(){
-    const saved=draft(),lang=videoLang?'en':'zh',script=saved[scriptKey()]??D.intros[version][videoLang];
-    return card(row(`<label>語言 <select id="jxVideoLang">${opt(['中文','English'],videoLang)}</select></label>`,`<label>版本 <select id="jxVersion">${opt(['A 稿','B 稿'],version)}</select></label>`,button('prompt','切換無稿'))+
-      `<textarea class="jx-script" aria-label="影片提詞稿" maxlength="3000">${h(script)}</textarea>`+note('稿件在本機自動儲存。開始錄製後提詞會捲動，30 秒自動停止。請確認經歷與感想符合實際情形。')+M.html(true)+
-      details('比較另一版提詞',`<p>${h(saved['script'+videoLang+'-'+(1-version)]??D.intros[1-version][videoLang])}</p>`)+row(jump('apply','影片規格與清單'),jump('interview/3','練韓文與重考追問')))+
+    const saved=draft(),lang=videoLang?'en':'zh',script=saved[scriptKey()]??'';
+    return card('<h3>面試自我介紹</h3>'+row(`<label>語言 <select id="jxVideoLang">${opt(['中文','English'],videoLang)}</select></label>`,button('prompt','切換無稿'))+
+      `<textarea class="jx-script" aria-label="影片提詞稿" placeholder="貼上自我介紹，或在下方匯入雙語稿" maxlength="3000">${h(script)}</textarea>
+      <label>匯入雙語自我介紹<input id="jxIntro" type="file" accept=".json"></label>`+
+      note('自介只存於此瀏覽器，不含在一般備份。練習上限 90 秒，報名影片請另控制在 30 秒內。')+M.html(true)+
+      row(jump('apply','影片規格與清單'),jump('interview/3','練韓文與重考追問')))+
       card(`<h3>我的${videoLang?'英文':'中文'}自傳</h3>`+note('可貼上原文或選擇「星宇自傳-網站本機匯入.json」一次帶入雙語稿。只保存在這個瀏覽器，不會公開，也不含在一般備份。')+
       `<input id="jxFile" aria-label="匯入雙語自傳" type="file" accept=".json"><textarea maxlength="15000" id="jxBio" aria-label="自傳原文" rows="9" placeholder="貼上自傳，點選下方經歷練追問">${h(saved[lang]||'')}</textarea><div id="jxTopics"></div>`+
-      row(jump('interview/1','孕婦旅客'),jump('interview/2','尖峰來電'),jump('interview/3','語言與交換'))+
-      details('比較原有的影片草稿',`<p>${h(READINGS.filter(r=>r.air==='星宇')[videoLang].body)}</p>`+note('歷史版本，任職狀態與證照以最新履歷為準。')));
+      row(jump('interview/1','孕婦旅客'),jump('interview/2','尖峰來電'),jump('interview/3','語言與交換')));
   }
   function topics(){
     const src=$('#jxBio').value;
@@ -221,7 +254,7 @@ window.JXRoom=(()=>{
       card(`<div class="jx-row"><select aria-label="題目來源" id="jxFilter"><option value="">所有來源</option>${Object.entries(types).map(([k,v])=>`<option value="${k}" ${k===filter?'selected':''}>${v}</option>`).join('')}</select><input type="search" aria-label="搜尋星宇題庫" id="jxSearch" value="${h(query)}" placeholder="搜尋中英文題目或擬答"></div>`+
       note('本人回顧含 9 項問答與任務，團討原題另外收錄。')+row(jump('group/0','上次團討原題'),jump('picture/0','上次圖片情境'))+'<div id="jxList"></div>');
   }
-  const recordRef=()=>view==='interview'?'interview/'+queue[index]:view==='video'?'video/'+videoLang+'/'+version:task;
+  const recordRef=()=>view==='interview'?'interview/'+queue[index]:view==='video'?'video/'+videoLang:task;
   function self(){
     return card(`<h3>回聽後自評</h3>`+['有直接回應題目','行動或描述具體','結尾自然、語速穩定','與履歷一致，沒有重複故事'].map(t=>`<label class="jx-check"><input type="checkbox" data-self>${t}</label>`).join('')+row(button('weak','加入弱點'),button('ok','完成自評',true))+'<div class="jx-feedback" role="status"></div>');
   }
@@ -378,10 +411,10 @@ window.JXRoom=(()=>{
     if(view==='bank')listQuestions();
     if(view==='video')topics();
     if(root.querySelector('.jx-media')){
-      const ref=recordRef(),type=view,title=type==='interview'?find(queue[index]).zh:names[type]+' '+(type==='video'?['中文','英文'][videoLang]+' '+['A','B'][version]:index+1);
+      const ref=recordRef(),type=view,title=type==='interview'?find(queue[index]).zh:names[type]+' '+(type==='video'?['中文','英文'][videoLang]:index+1);
       const clipKey=title+' '+ref;
-      const other=type==='video'?names.video+' '+['中文','英文'][videoLang]+' '+['B','A'][version]+' video/'+videoLang+'/'+(1-version):null;
-      M.mount(root,clipKey,view==='video',({video:30,picture:60,group:300})[view]||120,s=>log(title,s+' 秒',ref,type),other);
+      const other=type==='video'?['A','B'].map((v,i)=>title+' '+v+' video/'+videoLang+'/'+i):[];
+      M.mount(root,clipKey,view==='video',({video:90,picture:60,group:300})[view]||120,s=>log(title,s+' 秒',ref,type),other);
     }
     tick();
   }
@@ -404,10 +437,21 @@ window.JXRoom=(()=>{
     if(k==='jxFilter'){filter=el.value;listQuestions()}
     if(k==='jxIndex')go(view+'/'+el.value);
     if(k==='jxLevel'){level=+el.value;go('memory/'+level)}
-    if(k==='jxVideoLang'){videoLang=+el.value;go('video/'+videoLang+'/'+version)}
+    if(k==='jxVideoLang'){videoLang=+el.value;go('video/'+videoLang)}
     if(k==='jxRole'){role=+el.value;draw()}
-    if(k==='jxVersion'){version=+el.value;go('video/'+videoLang+'/'+version)}
+    if(k==='jxIntro'&&el.files[0])importIntro(el.files[0]);
     if(k==='jxFile'&&el.files[0])importBio(el.files[0]);
+  }
+  async function importIntro(file){
+    try{
+      if(file.size>30000)throw Error();
+      const {introZh,introEn}=JSON.parse(await file.text());
+      if(![introZh,introEn].every(x=>typeof x==='string'&&x.trim()&&x.length<=3000))throw Error();
+      const saved=draft();
+      if((saved.introZh||saved.introEn)&&!confirm('取代本機的中英文自我介紹？'))return;
+      if(!store.set('jxPrivate',{...saved,introZh,introEn}))throw Error();
+      if(view==='video')draw();
+    }catch{$('.jx-alert').textContent='請選擇雙語自我介紹 JSON 檔，並確認裝置空間。'}
   }
   async function importBio(f){
     const status=$('.jx-alert');
@@ -434,6 +478,20 @@ window.JXRoom=(()=>{
     const [action,arg]=el.dataset.j.split(':');
     const p=state.plan;
     switch(action){
+      case 'dailyWeak':case 'dailyOK':{
+        if(blocked||state.history.some(x=>x.type==='daily'&&C.day(x.at)===C.day()))return;
+        const q=find(arg),ref='interview/'+arg,weak=action==='dailyWeak';
+        const before=JSON.stringify(state);
+        state.weak=state.weak.filter(x=>x!==ref);
+        if(weak)state.weak.unshift(ref);
+        if(!log(q.zh,weak?'需複習':'已練習',ref,'daily')){
+          state=JSON.parse(before);
+          return;
+        }
+        draw();
+        $('.jx-notice').textContent='今日一題已完成';
+        break;
+      }
       case 'go':go(arg);break;
       case 'mode':if(!p){state.quiet='';state.plan={mode:arg,step:0};step()}break;
       case 'resume':resume();break;

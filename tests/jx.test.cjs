@@ -37,7 +37,7 @@ test('Every memory level is unambiguous and every logic problem has a unique cor
   }
 });
 test('STARLUX practice assets are complete and follow-ups resolve to their source',()=>{
-  for(const [key,count,width] of [['real',9,4],['groups',30,4],['roles',5,3],['photos',40,4],['news',5,6],['checks',8],['intros',2,2]]){
+  for(const [key,count,width] of [['real',9,4],['groups',30,4],['roles',5,3],['photos',40,4],['news',5,6],['checks',8]]){
     assert.equal(D[key].length,count,key);
     if(width)for(const row of D[key])assert.ok(row.length===width&&row.every(x=>x.trim()),key);
   }

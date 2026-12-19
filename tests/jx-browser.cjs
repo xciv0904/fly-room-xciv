@@ -95,7 +95,12 @@ const server=http.createServer((req,res)=>{try{const file=path.resolve(root,'.'+
   await el('[data-m=start]').click();await el('[data-m=stop]:enabled').waitFor();
   await page.waitForTimeout(750);await el('[data-m=stop]').click();await el('.jx-take video').waitFor();
   await page.reload();await el('.jx-take video').waitFor();
-  await el('#jxVersion').selectOption('1');await el('.jx-take video').waitFor();assert.match(await el('.jx-take small').textContent(),/A 稿/);
+  await el('#jxIntro').setInputFiles({name:'intro.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify({introZh:'中文自介',introEn:'private-intro'}))});
+  await page.waitForFunction(()=>document.querySelector('.jx-script').value==='private-intro');
+  await el('#jxVideoLang').selectOption('0');
+  assert.equal(await el('.jx-script').inputValue(),'中文自介');
+  await page.reload();await el('.jx-script').waitFor();
+  assert.equal(await el('.jx-script').inputValue(),'中文自介');
   await go('group/0');await btn('peer');assert.match(await txt(),/Kaohsiung/);
   for(let i=0;i<40;i++){await go('picture/'+i);await page.waitForFunction(()=>document.querySelector('.jx-scene img')?.naturalWidth>1000)}
   await go('memory/4');await btn('memorize');assert.equal(await el('.jx-seats div').count(),10);await btn('recall');await btn('grade');assert.match(await txt(),/0 \/ 10/);
@@ -118,7 +123,7 @@ const server=http.createServer((req,res)=>{try{const file=path.resolve(root,'.'+
   await btn('nextStep');assert.equal((await state()).plan,null);
   const download=page.waitForEvent('download');await el('#expBtn').click();
   const json=fs.readFileSync(await (await download).path(),'utf8');
-  assert.ok(!json.includes('private-sample'));assert.ok(JSON.parse(json).jxPractice.history.length>5);
+  assert.ok(!json.includes('private-sample')&&!json.includes('private-intro'));assert.ok(JSON.parse(json).jxPractice.history.length>5);
   await page.goto(origin+'#ci/home');await el('#ciApp .prep-root').waitFor();await el('#nav [data-t=eva]').click();await el('.jx-hero').waitFor();
   const old=await page.evaluate(()=>['ciSprintChecks','practiced','stars'].map(k=>localStorage.getItem('fa_'+k)));
   assert.deepEqual(old,['{"w0i0":true}','{"1":4}','[1]']);
@@ -127,6 +132,12 @@ const server=http.createServer((req,res)=>{try{const file=path.resolve(root,'.'+
   await navTo('mock');await shared('mock');await el('#mDraw').click();await el('#mCard:visible').waitFor();
   await navTo('results');await shared('stats');await el('#backupCard:visible').waitFor();
   await navTo('home');await el('.jx-hero').waitFor();
+  await el('[data-j^="dailyWeak:"]').click();
+  await page.reload();await el('.jx-daily').waitFor();
+  assert.match(await txt(),/今天這一題，完成了/);
+  const daily=(await state()).history.filter(x=>x.type==='daily');
+  assert.equal(daily.length,1);
+  assert.ok((await state()).weak.includes(daily[0].ref));
   assert.deepEqual(errors,[]);console.log('PASS: STARLUX modes, picture assets, scores, recording, history, privacy, navigation and layouts');
  }finally{await browser?.close();server.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});

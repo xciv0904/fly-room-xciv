@@ -55,10 +55,10 @@ window.JXMedia=(()=>{
         if(!confirm('刪除這一筆本機錄製檔？'))return;
         try{if(saved)await clips('delete',item.id);media.pause();row.remove();URL.revokeObjectURL(u)}catch{status.textContent='刪除失敗，請重試。'}
       };
-      const info=document.createElement('small');info.textContent=(item.video?(item.label.endsWith('/1')?'B 稿　':'A 稿　'):'')+new Date(item.id).toLocaleString('zh-TW')+'　'+item.seconds+' 秒';
+      const info=document.createElement('small');info.textContent=(item.video?(item.label.split(' ').length===4?'舊錄影　':'自我介紹　'):'')+new Date(item.id).toLocaleString('zh-TW')+'　'+item.seconds+' 秒';
       row.append(info,media,a,del);get('.jx-takes').prepend(row);
     }
-    const labels=otherLabel?[label,otherLabel]:[label];
+    const labels=[label,...otherLabel];
     Promise.all(labels.map(k=>clips('getAll',k))).then(lists=>lists.flat().sort((a,b)=>a.id-b.id).forEach(c=>add(c,true))).catch(()=>status.textContent='無法開啟本機錄製庫，完成後請直接下載。');
     async function begin(plain){
       if(live||start.disabled)return;
@@ -93,7 +93,7 @@ window.JXMedia=(()=>{
         }
         live={rec,stream,preview,start,finish,id};
         finish.disabled=false;finish.onclick=done;
-        status.textContent=plain?'計時中，沒有錄製。':video?'正在錄影，30 秒自動停止。':'錄音中，最長 '+limit+' 秒。';
+        status.textContent=plain?'計時中，沒有錄製。':video?'正在錄影，'+limit+' 秒自動停止。':'錄音中，最長 '+limit+' 秒。';
         function update(){
           const n=Math.floor((Date.now()-id)/1000);
           get('.jx-clock').textContent=[Math.floor(n/60),n%60].map(x=>String(x).padStart(2,'0')).join(':');

@@ -2,10 +2,6 @@
 window.JXData=(()=>{
   const rows=s=>s.trim().split('\n').map(x=>x.split('|'));
   const checks=['確認 104 履歷、照片與派飛基地','中文自傳','英文自傳','中文影片 30 秒','英文影片 30 秒','確認 YouTube 權限與附件連結','已完成投遞','面試文件備妥'];
-  const intros=[
-    ['您好，我是張萱利。在凱悅嘉軒飯店櫃檯，我注意到一位準媽媽站得不太舒服，就準備了靠枕，也幫她安排靠近電梯的房間。入住只要幾分鐘，但那段路，她每次回房都要走。我想把這份細心帶到星宇航空。謝謝。','Hello, I’m Shelly Chang. At Hyatt Place, I helped guests in English and Korean. During one busy shift, I promised a caller I’d get back to them. I wrote down the request, helped the guests in line with my team, and called back as promised. That’s how I’d earn passengers’ trust at STARLUX. Thank you.'],
-    ['您好，我是張萱利。我在韓國中央大學交換過一學期，後來也在飯店用韓語接待旅客。自己在國外生活過，我知道能用熟悉的語言多問一句，會讓人安心許多。我希望把這份體會帶到星宇航空，和組員一起照顧每位旅客。','Hello, I’m Shelly Chang. At Hyatt Place, I noticed a pregnant guest seemed uncomfortable standing at the desk. I offered her a cushion and arranged a room near the elevator. That meant a shorter walk every time she came back. I’d love to bring that same attention to detail to STARLUX. Thank you.']
-  ];
   const real=rows(`在加拿大有什麼難忘的經驗？|Tell us about your experience in Canada.|在加拿大營隊，有些同學來自魁北克，母語是法文。我們一起學英文，這讓我學會先問旅客習慣哪種語言。|Some of my classmates in Canada were from Quebec. We were all learning English together. It taught me to ask what language a guest prefers instead of guessing.
 用英文描述舞蹈教室這張圖。|Tell a story about the dancer in this picture.|她可能在準備表演。看到她練習，我想到自己反覆練韓文，直到能用來接待旅客。|A woman is practicing in a dance studio. She might be preparing for a show. It reminds me of studying Korean and how rewarding it felt to use it with a guest.
 你的韓文有考證照嗎？|Do you have a Korean language certificate?|我在韓國中央大學交換一學期，已取得 TOPIK 4 級，也用韓文接待過飯店旅客。遇到不確定的重要資訊，我會再確認。|I spent a semester at Chung-Ang University and earned TOPIK Level 4. I’ve used Korean with hotel guests. If I’m unsure about an important detail, I check it before passing it on.
@@ -137,5 +133,5 @@ If I ___ unsure, I would ask a colleague.|were|am|have been|will be|假設語氣
 Please let me know ___ you need anything else.|if|unless|although|while|if 引導條件。
 Which is closest to “promptly”?|Without delay|By accident|In private|With difficulty|promptly 指立即、迅速。
 Rows 20 through 28 board first. Who is in this group?|24C|18A|29F|30K|20 到 28 排包含 24 排。`);
-  return {checks,intros,real,peer,extra,news,chains,roles,groups,photos,readings,english};
+  return {checks,real,peer,extra,news,chains,roles,groups,photos,readings,english};
 })();
