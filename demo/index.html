@@ -1,0 +1,179 @@
+<!doctype html><html lang="zh-Hant"><meta charset=utf-8><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Fly Room · 今日航班</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f3ec;color:#392b26;font:15px/1.55 system-ui,"Noto Sans CJK TC",sans-serif}main,header,nav{max-width:540px;margin:auto;padding:0 19px}header,section,.line,nav{display:flex;justify-content:space-between;align-items:center;gap:8px}header{height:65px}strong,h1{font-family:Georgia,serif}strong{font-size:25px;font-weight:500;letter-spacing:-1px}strong i{color:#996534;font-size:21px}small,.sub{color:#796a60;font-size:13px}button{font:inherit;background:none;border:0;color:inherit;cursor:pointer;padding:10px 0;touch-action:manipulation}button:disabled{opacity:.6}header button{border:1px solid #d7c8b5;border-radius:50px;padding:5px 12px;font-size:13px}h1{font-size:32px;margin:4px 0;letter-spacing:-.7px;font-weight:500}h2{font-size:19px;margin:0}p{margin:7px 0 15px}main{padding-bottom:115px}.card{background:#fffefa;border-radius:21px;box-shadow:0 7px 24px #5635150d;overflow:hidden;margin:14px 0;padding:18px}.pass{padding:0}.hero{position:relative;isolation:isolate;color:#fff9ee;padding:19px 20px;background:linear-gradient(127deg,#382733,#744445 55%,#eaa76e);overflow:hidden}.hero svg{position:absolute;right:0;bottom:0;height:100%;z-index:-1}.cap{letter-spacing:2px;font:600 11px/1.5 system-ui;letter-spacing:2px;color:#f7d59f}.hero h1{font-size:34px;margin:16px 0 0}.hero p{margin:0;font-size:13px}.pad{padding:16px 17px 19px}.tabs{display:flex;padding:4px;border-radius:14px;background:#f3eee5;gap:2px}.tabs button{flex:1;font-size:13px;border-radius:11px;padding:9px 0}.on{background:white;box-shadow:0 2px 6px #70451919;font-weight:700}.task{width:100%;text-align:left;display:flex;align-items:center;gap:13px;padding:11px 0}.task b,.stamp{background:#f6efe3;color:#905c2d;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font:italic 17px Georgia}.task span{flex:1;font-weight:600}.task small{display:block;font-weight:400}.task+.task{border-top:1px solid #f0ebe4}.cta{display:block;width:100%;background:#422d29;color:#ffefd3;padding:14px;border-radius:14px;font-weight:600;letter-spacing:1px}.tear{border-top:1.5px dashed #d8cabb;position:relative;margin:2px 0 16px}.tear:after,.tear:before{content:'';position:absolute;top:-10px;background:#f6f3ec;width:20px;height:20px;border-radius:50%}.tear:before{left:-27px}.tear:after{right:-27px}progress{width:100%;height:5px;display:block;border:0;margin:9px 0;background:#eee5d7;accent-color:#a9793f}progress::-webkit-progress-bar{background:#eee5d7}progress::-webkit-progress-value{background:#ad7742}.days{display:flex;justify-content:space-between;text-align:center}.days b{display:grid;place-items:center;margin-top:6px;border:1px dashed #d8cbb9;width:31px;height:31px;border-radius:50%}.days small:last-child b{border:2px solid #b78648}.yes,.task b.yes{background:#295d53;color:white;animation:pop .4s ease-out}@keyframes pop{from{transform:scale(1.25) rotate(-18deg)}}nav{position:fixed;bottom:0;left:0;right:0;background:#fffefaff;border-top:1px solid #e8dfd2;padding-bottom:env(safe-area-inset-bottom);z-index:2}nav button{flex:1;font-size:12px;color:#86776d}nav svg{display:block;margin:auto auto 3px}nav .active{color:#773d1b;font-weight:bold}.rating{display:grid;grid-template-columns:1fr 1fr;gap:9px}.rating button,.soft{background:#f3eee5;padding:12px;border-radius:12px}.q{font-size:23px;line-height:1.55;padding:18px 0}.stamp{width:56px;height:56px;border:3px double currentColor;font-size:25px;transform:rotate(-10deg)}.locked{filter:grayscale(1);opacity:.55}audio{width:100%}summary{cursor:pointer;margin:14px 0}#status{color:#885528;font-weight:600}button:active{transform:scale(.98)}
+@media(max-height:860px){header{height:54px}.pass{margin-top:5px}.task{padding:9px 0}.hero h1{margin-top:9px}.pad{padding-bottom:15px}}
+</style>
+<header><strong><i>✈︎</i> Fly Room</strong><button onclick="show('護照')">試用版 · 護照 ↗</button></header><main></main><nav></nav>
+<script>
+const $=s=>document.querySelector(s),main=$('main'),day=(t=Date.now())=>new Date(t+28800000).toISOString().slice(0,10)
+const key='fly-public-demo-1',data=JSON.parse(localStorage.getItem(key)||'{"log":[],"mode":3}'),log=data.log,save=()=>localStorage.setItem(key,JSON.stringify(data))
+const art=`<svg viewBox="0 0 350 160" fill="none"><defs><linearGradient id="sun" x2="0" y2="1"><stop stop-color="#ffe4a6"/><stop offset="1" stop-color="#ed9666"/></linearGradient></defs><circle cx="288" cy="95" r="48" fill="url(#sun)"/><path d="M115 126 Q215 134 292 43" stroke="#ffe4ab" stroke-dasharray="3 5"/><g transform="translate(294 40) rotate(-31) scale(.84)"><path fill="#fff6df" d="M-36 -3L-46 -16H-40L-25 -5H-7L-24 -34H-15L11 -5H31Q50 0 31 5H11L-15 34H-24L-7 5H-25L-40 16H-46L-36 3Z"/></g><path fill="#f6c492" d="M145 160Q176 134 212 138Q231 112 264 118Q273 96 302 104Q330 80 350 85V160Z"/><path fill="#d49272" d="M165 160Q201 137 241 146Q257 124 289 128Q310 102 350 116V160Z"/><path fill="#9f6260" d="M229 160Q256 142 295 146Q315 130 350 133V160Z"/></svg>`
+const qs=[
+['中文自我介紹','請用 60 秒介紹自己。','從飯店櫃檯的工作切入，用一個小細節說明你怎麼預判需求，最後連回客艙。'],
+['英文快問快答','What makes you a reliable teammate?','Give one example of how you noticed a teammate needed help. Explain what changed.'],
+['看圖說故事','請用英文描述圖片，並想像接下來會發生什麼。','先說地點、人物與動作，再用 They might… 推測下一步。'],
+['團隊追問','你說同事很信任你，能說一件他們把事情交給你的經驗嗎？','交代對方的困難、你接手的範圍，以及如何回報進度。'],
+['英文追問','What if a colleague keeps relying on you during peak hours?','Describe how you would agree on priorities and ask for backup if needed.'],
+['服務情境','在飯店櫃檯，你怎麼發現客人沒有說出口的需求？','說出觀察到的訊號，以及你如何先向客人確認。'],
+['語言切換','How would you help a nervous Korean-speaking passenger?','Explain how you would confirm their concern and keep the team informed.'],
+['團隊追問','如果同事不同意你的處理方式，你會怎麼做？','先確認安全與規範，說明你怎麼取得共識。'],
+['英文自我介紹','Please introduce yourself in English.','Mention your language skills, a specific moment at the front desk and why it matters in the cabin.'],
+['星宇面試','為什麼想從飯店櫃檯轉到星宇航空？','用一個服務故事連結客艙團隊合作與安全責任。']]
+const paths=['M3 10L12 3L21 10V21H15V14H9V21H3Z','M9 4Q12 1 15 4V12A3 3 0 0 1 9 12ZM5 11A7 7 0 0 0 19 11M12 18V22','M3 20V12H7V20ZM10 20V4H14V20ZM17 20V8H21V20Z','M5 3H19V21H5ZM8 17H16M16 10A4 4 0 1 1 8 10A4 4 0 1 1 16 10']
+const tabs=['今日','模擬','回顧','護照'],rates=['答不出來','有點卡','還算順利','很熟悉'],gaps=[1,3,7,14],last=i=>log.find(x=>x.i===i),due=()=>qs.map((_,i)=>i).filter(i=>last(i)?.due<=day()).sort((a,b)=>last(a).due.localeCompare(last(b).due))
+let mode=data.mode,queue=[],current,serial=0,timer,rec,stream,blob,urls=[],round=[],mock=false,busy=false
+const today=()=>log.filter(x=>day(x.t)===day()),dates=()=>new Set(log.map(x=>day(x.t))),unique=a=>[...new Set(a)]
+function itinerary(){
+ if(data.date!==day()){
+ const n=Math.floor(Date.parse(day())/86400000)
+ const all=qs.map((_,i)=>i).sort((a,b)=>(last(a)?.t||0)-(last(b)?.t||0))
+ data.plan=unique([...due(),...[n%2?0:8,n%2?1:6,2].filter(i=>!last(i)),...all.filter(i=>!last(i)||last(i).due<=day()),...all])
+ data.date=day();save()
+ }
+ return data.plan.slice(0,mode)
+}
+function show(tab='今日'){
+ cancel();mock=false
+ $('nav').innerHTML=tabs.map((t,i)=>`<button class="${tab===t?'active':''}" onclick="show('${t}')"><svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="${paths[i]}"/></svg>${t}</button>`).join('')
+ main.innerHTML=({今日:home,模擬:exam,回顧:review,護照:passport})[tab]()
+ if(tab==='回顧')loadClips()
+ window.scrollTo(0,0)
+}
+function home(){
+ const plan=itinerary(),done=i=>today().some(x=>x.i===i),n=plan.filter(done).length,h=new Date(Date.now()+28800000).getUTCHours()
+ const days=Array.from({length:7},(_,j)=>day(Date.now()-(6-j)*86400000))
+ return `<div class="card pass"><div class="hero">${art}<div class="cap">BOARDING PASS　 /　 JX 001</div><h1>${h<11?'早安':h<17?'午安':'晚安'}，準空服員</h1><p>${n===mode?'今日任務完成，好好休息。':'今天，先開口說一句就好。'}</p></div>
+ <div class="pad"><div class="tabs">${[1,3,10].map((m,j)=>`<button class="${mode===m?'on':''}" onclick="mode=data.mode=${m};save();show()">${['輕鬆 1 分','日常 5 分','衝刺 20 分'][j]}</button>`).join('')}</div>
+ <section style="margin-top:18px"><h2>今日登機任務</h2><small>${n} / ${mode} 完成</small></section><progress value="${n}" max="${mode}"></progress>
+ ${plan.map((i,j)=>`<button class="task" onclick="start([${i}])"><b class="${done(i)?'yes':''}">${done(i)?'✓':String(j+1).padStart(2,'0')}</b><span>${qs[i][0]}<small>${done(i)?'已完成 · 再練一次':due().includes(i)?'今天到期 · 複習':i===8?'用英文介紹自己':i===2?'觀察畫面，說一段故事':qs[i][1].startsWith('請')?'用你的故事讓考官記住你':qs[i][1].match(/^[A-Z]/)?'用英文回答一道追問':'從自己的經驗出發'}</small></span>›</button>`).join('')}
+ <div class="tear"></div><button class="cta" onclick="${n===mode?"show('護照')":'start(['+plan.filter(i=>!done(i))+'])'}">${n===mode?'查看我的護照':n?'繼續今日練習':'開始第一題'}　→</button></div></div>
+ <div class="card"><section><h2>飛行足跡</h2><small>近 7 天練了 ${days.filter(d=>dates().has(d)).length} 天</small></section><br><div class="days">${days.map((d,j)=>`<small>${j===6?'今天':'日一二三四五六'[new Date(d).getUTCDay()]}<b class="${dates().has(d)?'yes':''}">${dates().has(d)?'✓':+d.slice(-2)}</b></small>`).join('')}</div></div><button class="task" onclick="start([1,3,4,7])"><span>專屬追問 · 可靠的隊友<small>從你的自我介紹延伸 4 題</small></span>→</button>`
+}
+function exam(){return `<h1>模擬面試</h1><div class="card"><h2>中英突襲 · 3 題</h2><p>考官念完題目後，給你 5 秒準備。每題最多 90 秒，回答完才會顯示提示。</p><p class="sub">允許麥克風後自動錄音，只存在這台裝置。也可以不錄音，直接開口練習。</p><button class="cta" onclick="simulate(true)">開啟麥克風並開始</button><button style="width:100%" onclick="simulate(false)">不錄音練習</button></div><h2>專屬追問</h2>${[['同事為什麼信任你？',[1,3,4,7]],['從飯店到客艙',[5,6,9]]].map(([t,a])=>`<button class="task" onclick="start([${a}])"><span>${t}</span>${a.length} 題 →</button>`).join('')}`}
+function simulate(mic){
+ const pick=a=>a[Math.floor(Math.random()*a.length)]
+ start([pick([0,5,9]),pick([1,4,6,8]),pick([3,7])],true,mic)
+}
+function release(){stream?.getTracks().forEach(t=>t.stop());stream=null}
+function cancel(){
+ serial++;clearInterval(timer);speechSynthesisSafe()?.cancel()
+ if(rec){rec.onstop=null;if(rec.state==='recording')rec.stop();rec=null}
+ release();urls.forEach(u=>URL.revokeObjectURL(u));urls=[];busy=false
+}
+const speechSynthesisSafe=()=>window.speechSynthesis
+function start(list,sim=false,mic=false){queue=list;round=[];mock=sim;ask(mic)}
+let auto=false
+function ask(mic){
+ cancel();auto=mic;blob=null;current=queue.shift()
+ const [title,q]=qs[current]
+ main.innerHTML=`<button onclick="show()">‹　結束練習</button><div class="card"><small>${mock?'模擬面試':title}　·　${round.length+1} / ${round.length+queue.length+1}</small><h2 class="q">${q}</h2>${current===2?'<div style="overflow:hidden;aspect-ratio:1"><img width="400%" src="../jx/scenes-0.jpg" alt="舞蹈教室情境"></div>':''}<p id="status" role="status"></p><div id="controls"></div></div>`
+ window.scrollTo(0,0)
+ if(mock)prepare(mic);else controls()
+}
+function controls(){$('#controls').innerHTML='<button class="cta" onclick="prepare(true)">開始錄音</button><section><button onclick="say()">▷ 聽題目</button><button onclick="finish()">已口答，查看提示 →</button></section>'}
+function say(end){
+ const s=speechSynthesisSafe()
+ if(!s){if(end)end();else $('#status').textContent='此裝置未支援語音';return}
+ s.cancel();const u=new SpeechSynthesisUtterance(qs[current][1]);u.lang=/^[A-Z]/.test(u.text)?'en-US':'zh-TW'
+ const k=serial;let once=false
+ const next=()=>{if(once||k!==serial)return;once=true;clearTimeout(timeout);if(end)end()}
+ const timeout=setTimeout(()=>{if(k===serial){s.cancel();next()}},12000)
+ u.onend=u.onerror=next;s.speak(u)
+}
+async function prepare(mic){
+ const k=serial
+ $('#controls').innerHTML='';$('#status').textContent=mic?'等待麥克風授權…':'請聽題目'
+ if(mic)try{
+ if(!window.MediaRecorder)throw Error()
+ const s=await navigator.mediaDevices.getUserMedia({audio:true})
+ if(k!==serial){s.getTracks().forEach(t=>t.stop());return}
+ stream=s;rec=new MediaRecorder(s)
+ }catch{if(k!==serial)return;release();auto=false;$('#status').textContent='無法錄音，可直接口答。';controls();return}
+ if(mock){$('#status').textContent='請聽題目';say(()=>count(5,'準備',begin))}else begin()
+}
+function count(n,label,fn){
+ const tick=()=>{$('#status').textContent=label+' · '+n+' 秒';if(n--<=0){clearInterval(timer);fn()}}
+ timer=setInterval(tick,1000);tick()
+}
+function begin(){
+ if(rec){
+ let parts=[];const r=rec
+ r.ondataavailable=e=>parts.push(e.data)
+ r.onstop=()=>{blob=new Blob(parts,{type:r.mimeType});rec=null;release();feedback()}
+ r.start()
+ }
+ count(!mock&&mode===1?60:90,rec?'錄音中':'口答中',finish)
+ $('#controls').innerHTML='<button class="cta" onclick="finish()">完成回答</button>'
+}
+function finish(){
+ clearInterval(timer);speechSynthesisSafe()?.cancel();$('#controls').innerHTML=''
+ if(rec)rec.stop();else feedback()
+}
+function audio(b){const u=URL.createObjectURL(b);urls.push(u);return '<audio controls src="'+u+'"></audio>'}
+function feedback(){
+ $('#status').textContent='回想一下，你說得順嗎？'
+ $('#controls').innerHTML=(blob?audio(blob)+'<details><summary>估算語速（選填）</summary><label>這段說了多少中文字或英文單字？<input id="words" type="number" min="1" max="2000" inputmode="numeric" style="width:100%;padding:9px;font-size:16px"></label></details>':'')+'<p>'+qs[current][2]+'</p><div class="rating">'+rates.map((r,i)=>`<button onclick="rate(${i})">${r}<br><small>${gaps[i]} 天後複習</small></button>`).join('')+'</div>'
+}
+async function clips(method,arg){
+ const db=await new Promise((ok,no)=>{
+ const r=indexedDB.open('fly-public-demo-clips',1)
+ r.onupgradeneeded=()=>r.result.createObjectStore('audio')
+ r.onsuccess=()=>ok(r.result);r.onerror=no})
+ return new Promise((ok,no)=>{
+ const tx=db.transaction('audio','readwrite'),store=tx.objectStore('audio')
+ const r=method==='put'?store.put(arg.blob,arg.t):store[method](arg)
+ tx.oncomplete=()=>{db.close();ok(r.result)};tx.onabort=no
+ })
+}
+async function analyze(b){
+ const ctx=new AudioContext()
+ try{
+ const a=await ctx.decodeAudioData(await b.arrayBuffer()),s=a.getChannelData(0)
+ let gap=0,pauses=0,spoken=false
+ for(let j=0;j<s.length;j+=Math.floor(a.sampleRate/10)){
+ let sum=0;for(let k=j;k<Math.min(s.length,j+a.sampleRate/10);k++)sum+=s[k]*s[k]
+ if(sum/(a.sampleRate/10)<0.0002)gap++
+ else{if(spoken&&gap>=8)pauses++;spoken=true;gap=0}
+ }
+ return {seconds:Math.round(a.duration*10)/10,pauses}
+ }finally{ctx.close()}
+}
+async function rate(r){
+ if(busy)return;busy=true
+ const k=serial,t=Date.now(),x={t,i:current,r,due:day(t+gaps[r]*86400000),exam:mock&&!queue.length}
+ if(blob){
+ const b=blob,words=Number($("#words")?.value)
+ try{await clips('put',{blob:b,t});x.audio=true}catch{x.failed=true}
+ try{Object.assign(x,await analyze(b));if(x.seconds&&words>0&&words<=2000)x.speed=Math.round(words*60/x.seconds)}catch{}
+ }
+ log.unshift(x);save()
+ if(k!==serial)return
+ round.push(x);busy=false
+ if(queue.length){ask(auto);return}
+ release()
+ main.innerHTML=`<h1>順利抵達！</h1><div class="card"><h2>${mock?'模擬面試報告':'本次練習'} · ${round.length} 題</h2><p>順利回答 ${round.filter(x=>x.r>=2).length} 題，${round.filter(x=>x.r<2).length} 題值得再練。</p>${round.map(x=>`<p>${qs[x.i][0]} · ${rates[x.r]}<br><small>${x.due} 再練${x.failed?' · 錄音儲存失敗':''}</small></p>`).join('')}<button class="cta" onclick="show()">回到今日航班 →</button><button onclick="show('回顧')">回聽與複習</button></div>`
+ window.scrollTo(0,0)
+}
+function passport(){
+ const items=[['首次起飛',log.filter(x=>x.audio).length,1,'段錄音'],['穩定巡航',dates().size,7,'天'],['國際航線',log.filter(x=>/^[A-Z]/.test(qs[x.i][1])).length,30,'次英文作答'],['機艙實習生',log.filter(x=>x.exam).length,10,'場模擬'],['自信升艙',log.filter((x,i)=>x.r>=2&&log.slice(i+1).find(y=>y.i===x.i)?.r<2).length,20,'次弱點突破']]
+ return `<div class="hero card">${art}<div class="cap">CREW PASSPORT</div><h1>飛行護照</h1>累積 ${dates().size} 天 · ${log.length} 次作答</div><h2>我的飛行徽章</h2>`+items.map(([title,n,total,u],i)=>`<section class="card"><div class="stamp ${n<total?'locked':'yes'}">${['✈','☁','◎','✧','★'][i]}</div><div style="flex:1;margin-left:12px"><b>${title}</b><progress max="${total}" value="${n}"></progress><small>${n} / ${total} ${u}</small></div>${n>=total?'已解鎖':''}</section>`).join('')
+}
+function review(){
+ const week=log.filter(x=>day(x.t)>=day(Date.now()-6*86400000))
+ return `<h1>飛行回顧</h1><div class="card"><h2>近七天 · ${week.length} 次回答</h2><p>練了 ${unique(week.map(x=>x.i)).length} 道題目，收藏 ${week.filter(x=>x.star).length} 段回答。</p>${due().length?`<button class="cta" onclick="start(due())">複習到期的 ${due().length} 題</button>`:'今天沒有到期的題目。'}</div><h2>作答紀錄</h2><p class="sub">錄音只留在這台裝置。停頓依音量估算，計算句中約 0.8 秒以上的安靜片段。</p>`+
+ (unique(log.map(x=>x.i)).map(i=>{
+ const a=log.filter(x=>x.i===i),c=a.filter(x=>x.audio)
+ return `<div class="card"><b>${qs[i][1]}</b><p class="sub">${a.length} 次 · ${rates[a[0].r]} · ${a[0].due} 複習</p>${c.map((x,j)=>`<section><small>${j===0?'最近':j===c.length-1?'首次':day(x.t)} ${x.seconds?x.seconds+' 秒 · 停頓 '+x.pauses+' 次'+(x.speed?' · '+x.speed+' 字／分':''):''}</small><button onclick="favorite(${x.t})">${x.star?'★ 已收藏':'☆ 收藏'}</button><button onclick="removeClip(${x.t})">刪除</button></section><div id="a${x.t}"></div>`).join('')}<button onclick="start([${i}])">再練一次 →</button></div>`
+ }).join('')||'<button class="cta" onclick="show()">試試今天第一題</button>')
+}
+async function loadClips(){
+ for(const x of log.filter(x=>x.audio)){
+ const b=await clips('get',x.t).catch(()=>null),el=$('#a'+x.t)
+ if(el)el.innerHTML=b?audio(b):'無法讀取錄音'
+ }
+}
+function favorite(t){let x=log.find(x=>x.t===t);x.star=!x.star;save();show('回顧')}
+async function removeClip(t){if(confirm('刪除這段錄音？自評紀錄會保留。')){await clips('delete',t);Object.assign(log.find(x=>x.t===t),{audio:false,star:false});save();show('回顧')}}
+window.addEventListener('pagehide',cancel)
+show()
+</script></html>
