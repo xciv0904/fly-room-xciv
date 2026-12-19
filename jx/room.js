@@ -178,7 +178,8 @@ window.JXRoom=(()=>{
     <div class="jx-deadline"><div><small>${state.date?'面試日期':'報名截止日'}</small><b>${date.replaceAll('-','.')}</b></div><div><small>${days<0?'已過':days?'倒數':'就是今天'}</small><b>${Math.abs(days)} 天</b></div></div>
     <button data-j="go:apply" class="jx-meter"><span>報名進度　${state.checks.length} / 8</span><progress value="${state.checks.length}" max="8"></progress><span>查看清單 →</span></button></div>`;
     const next=state.date?(days<0?'回顧面試時的追問，把卡住的題目加入複習。':days<=1?'確認文件和路線，做一次短自介就休息。':days<=3?'做一輪模擬，回聽最卡的一題，避免再大量加題。':days<=7?'輪流練英文團討、看圖和筆試，每天留時間回聽。':'先練真實追問，再用限時關卡測試。'):submitted?'面試日期待通知。先把上次被連續追問的飯店故事練熟。':days<0?'請以官方最新招募資訊為準。':'先完成中英文各 30 秒影片，再用未登入的視窗確認 YouTube 連結。';
-    return (rest||state.plan?hero:dailyQuestion()+hero)+
+    return '<a class="jx-boarding" href="./demo/"><span>✈︎　每日登機任務</span><small>1 / 5 / 20 分鐘　→</small></a>'+
+      (rest||state.plan?hero:dailyQuestion()+hero)+
       shortcuts('航空練習室',[['practice','抽題練習'],['bank','完整題庫'],['readingLab','英文朗讀中心'],['mock','模擬面試']],true)+
       card(`<div class="jx-head"><h3>${rest?'今天休息':'今天要練什麼？'}</h3>${jump('plan','本週安排')}</div><p>${rest?'今天不必補進度，想練時再選下方時長。':next}</p>`+
       (state.plan?'':`<div class="jx-modes">${[10,35,60].map(m=>`<button class="${m===target&&!rest?'jx-primary':''}" data-j="mode:${m}"><b>${m}</b> 分鐘<small>${titles[m]}</small></button>`).join('')}</div>`+row(button('rest',rest?'恢復練習':'今天休息'),jump('results','弱點複習 '+state.weak.length))))+
